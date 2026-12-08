@@ -1,0 +1,43 @@
+# Fabio Augusto Arq+Int — Arquitetura e Interiores em Barbacena, MG
+
+> Escritório de arquitetura e design de interiores em Barbacena, Minas Gerais (MG), liderado pelo arquiteto e urbanista Fábio Augusto D. Campos (UNIPAC / Pós-graduado em Design de Interiores pela PUCRS). Especializado em reformas residenciais, arquitetura comercial e projetos de interiores com tecnologia BIM e visualização 3D realista.
+
+## Dados Principais
+- **Escritório:** Fabio Augusto Arq+Int
+- **Localização:** Barbacena, Minas Gerais (MG), Brasil
+- **Região de atendimento presencial:** Barbacena, Tiradentes, São João del-Rei, Prados, Antônio Carlos, Lavras, Juiz de Fora e Campo das Vertentes (MG)
+- **Atendimento online:** Consultoria e projetos 100% online para todo o Brasil
+- **Diferenciais técnicos:** Modelagem em BIM (Archicad), visualização 3D realista antes da obra, compatibilização executiva (elétrica, hidráulica, iluminação, gesso, paginação e marcenaria) e acompanhamento técnico de obra
+- **Reconhecimento:** Nota 5,0 ★ no Google Maps e eleito entre os 100 Melhores do Ano em Barbacena (portal BarbacenaTem)
+- **Contato:** WhatsApp +55 (32) 99852-2375 | E-mail: fabioaugusto.arq@gmail.com | Instagram: @fabioaugusto.arq
+
+## Páginas Principais
+- [Home](./index.html): Apresentação do escritório, diferenciais BIM/3D, serviços, biografia, reconhecimento e perguntas frequentes.
+- [Portfólio](./portfolio.html): Projetos residenciais, comerciais e de interiores em Barbacena, Lavras e Juiz de Fora (MG).
+- [Agendamento Online](./agendamento.html): Serviços de Consultoria Inicial, Design de Interiores e Projeto Arquitetônico.
+- [Blog](./blog.html): Guias práticos sobre custos de arquitetura em 2026, custos de construção em 2027, erros de reforma e escolha de arquiteto em Barbacena-MG.
+- [Política de Privacidade](./privacidade.html): Informações sobre tratamento de dados (LGPD).
+
+## Serviços e Faixas de Referência (Barbacena e Campo das Vertentes — MG)
+1. **Consultoria Express (Presencial ou Online):** Orientação rápida de layout, iluminação, acabamentos ou avaliação de imóvel antes da compra/locação.
+2. **Projeto de Reforma Residencial e Interiores:** Levantamento técnico, layout, 3D realista e projeto executivo completo para casas e apartamentos.
+3. **Arquitetura para Pequenos Comércios:** Projetos funcionais para lojas, clínicas, cafés, salões e escritórios com foco em fluxo, identidade e normas (NBR 9050 / Vigilância Sanitária).
+4. **Acompanhamento Técnico de Obra:** Visitas programadas para conferência da execução conforme o projeto aprovado.
+
+## Projetos em Destaque no Portfólio
+- **Casa A+A** (Barbacena, MG — 2024): Projeto arquitetônico residencial de alto padrão (852 m², 5 suítes, piscina de borda infinita).
+- **Casa A+MA** (Barbacena, MG — 2022): Projeto arquitetônico unifamiliar (135 m², área gourmet e soluções sustentáveis).
+- **Chácara E** (Lavras, MG — 2022): Projeto arquitetônico térreo com uso marcante de madeira e integração com a natureza.
+- **Casa N+B** (Barbacena, MG — 2024): Projeto arquitetônico de 2 pavimentos com pé-direito duplo e área de lazer com Jacuzzi.
+- **Escritório JV** (Barbacena, MG — 2022): Projeto de interiores para home office em preto, madeira e iluminação indireta.
+- **Apartamento M+V** (Juiz de Fora, MG — 2022): Projeto de interiores com integração entre sala e cozinha.
+- **Quarto Safári** (Barbacena, MG — 2021): Projeto de interiores infantil com mobiliário funcional e mesa de altura regulável.
+- **Cozinha G+C** (Barbacena, MG — 2021): Projeto de interiores com cozinha integrada em tons claros e azul-suave.
+- **Closet F+R** (Barbacena, MG — 2023): Projeto de interiores otimizado para dois closets compactos (7,4 m² e 4,3 m²).
+
+## Artigos do Blog
+- [Quanto custa contratar um arquiteto em 2026?](./artigo.html?slug=quanto-custa-contratar-arquiteto-2026)
+- [7 erros caros ao construir ou reformar sem arquiteto](./artigo.html?slug=erros-construir-reformar-sem-arquiteto)
+- [Arquiteto em Barbacena: como escolher o profissional ideal](./artigo.html?slug=arquiteto-em-barbacena-como-escolher)
+- [As 5 etapas de um projeto arquitetônico](./artigo.html?slug=como-funciona-projeto-arquitetonico-etapas)
+- [Quanto custa construir uma casa em 2027?](./artigo.html?slug=quanto-custa-construir-casa-2027)

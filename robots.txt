@@ -1,0 +1,21 @@
+User-agent: *
+Allow: /
+Disallow: /editor.html
+Disallow: /abrir-editor.bat
+Disallow: /obrigado.html
+
+# LLMs e mecanismos de busca generativos
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: ./sitemap.xml
+# LLMs summary: ./llms.txt
