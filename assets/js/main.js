@@ -1,4 +1,37 @@
 document.addEventListener('DOMContentLoaded', () => {
+  // 0. Theme Sync (Follows Device Preference + Live Toggle)
+  const themeToggleBtn = document.querySelector('[data-theme-toggle]');
+  const darkMediaQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+  const applyTheme = (theme) => {
+    document.documentElement.setAttribute('data-theme', theme);
+    if (themeToggleBtn) {
+      const isDark = theme === 'dark';
+      themeToggleBtn.setAttribute('aria-pressed', String(isDark));
+      themeToggleBtn.setAttribute('aria-label', isDark ? 'Ativar modo claro' : 'Ativar modo escuro');
+    }
+  };
+
+  const getDeviceTheme = () => (darkMediaQuery && darkMediaQuery.matches ? 'dark' : 'light');
+
+  applyTheme(getDeviceTheme());
+
+  if (darkMediaQuery) {
+    const onSystemThemeChange = (e) => applyTheme(e.matches ? 'dark' : 'light');
+    if (darkMediaQuery.addEventListener) {
+      darkMediaQuery.addEventListener('change', onSystemThemeChange);
+    } else if (darkMediaQuery.addListener) {
+      darkMediaQuery.addListener(onSystemThemeChange);
+    }
+  }
+
+  if (themeToggleBtn) {
+    themeToggleBtn.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      applyTheme(current === 'dark' ? 'light' : 'dark');
+    });
+  }
+
   // 1. Mobile Navigation Drawer
   const menuToggle = document.querySelector('[data-menu-toggle]');
   const mobileDrawer = document.querySelector('[data-mobile-drawer]');
