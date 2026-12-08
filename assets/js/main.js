@@ -211,4 +211,15 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }
+
+  // 6. Track WhatsApp CTA clicks in Google Analytics 4
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('a[href*="wa.me"]');
+    if (link && typeof window.gtag === 'function') {
+      window.gtag('event', 'whatsapp_click', {
+        event_category: 'engagement',
+        event_label: window.location.pathname
+      });
+    }
+  });
 });
