@@ -316,6 +316,17 @@ button {
   color: #ffffff;
 }
 
+[data-theme="dark"] .btn-accent.btn-dark-outline {
+  background-color: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+}
+
+[data-theme="dark"] .btn-accent.btn-dark-outline:hover {
+  background-color: var(--accent);
+  color: #ffffff;
+}
+
 .btn-rect-accent {
   display: inline-flex;
   align-items: center;
