@@ -17,6 +17,7 @@ window.PROJETOS = [
       './assets/img/10-casa-d-m/01-fachada-piscina.jpg',
       './assets/img/10-casa-d-m/03-vista-terreno.jpg',
       './assets/img/10-casa-d-m/04-vista-panoramica.jpg',
+      './assets/img/10-casa-d-m/06-vista-aerea.jpg',
       './assets/img/10-casa-d-m/05-planta-humanizada.jpg'
     ]
   },
