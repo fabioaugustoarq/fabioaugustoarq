@@ -1,5 +1,26 @@
 window.PROJETOS = [
   {
+    slug: 'casa-d-m',
+    title: 'Casa D+M',
+    category: 'residenciais',
+    location: 'Barbacena, MG',
+    year: '2025',
+    type: 'Projeto Arquitetônico',
+    excerpt: 'Em um terreno alto em Barbacena voltado para o pôr do sol, projetamos uma casa de campo que abraça o horizonte: dois quartos, suíte com closet e banheira de vista panorâmica, cozinha integrada, área de churrasco e piscina com borda infinita.',
+    paragraphs: [
+      'Implantada no ponto mais alto de um terreno em Barbacena, esta casa de campo foi pensada para contemplar o horizonte e o pôr do sol em todos os momentos do dia. Os volumes em pedra natural, madeira e telhados inclinados dialogam com a paisagem rural e criam uma atmosfera acolhedora desde a chegada.',
+      'Na área social, a cozinha integrada se conecta às salas de estar e jantar e se abre diretamente para o deck de madeira, onde a área de churrasco e a piscina com borda infinita transformam o lazer ao ar livre na grande estrela da casa.',
+      'A área íntima conta com dois quartos confortáveis, com destaque para a suíte principal: além do closet planejado, o banheiro recebeu uma banheira posicionada diante de amplos panos de vidro, garantindo vista panorâmica para as montanhas com total privacidade.'
+    ],
+    images: [
+      './assets/img/10-casa-d-m/02-fachada-garagem.jpg',
+      './assets/img/10-casa-d-m/01-fachada-piscina.jpg',
+      './assets/img/10-casa-d-m/03-vista-terreno.jpg',
+      './assets/img/10-casa-d-m/04-vista-panoramica.jpg',
+      './assets/img/10-casa-d-m/05-planta-humanizada.jpg'
+    ]
+  },
+  {
     slug: 'casa-a-a',
     title: 'Casa A+A',
     category: 'residenciais',
