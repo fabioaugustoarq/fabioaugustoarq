@@ -305,6 +305,11 @@ button {
   transform: translateY(-1px);
 }
 
+.btn-accent.btn-ink-dark,
+.btn-accent.btn-ink-dark:hover {
+  color: #111111;
+}
+
 .btn-outline-accent {
   background-color: transparent;
   color: var(--accent);
