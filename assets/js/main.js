@@ -121,8 +121,37 @@ document.addEventListener('DOMContentLoaded', () => {
     startAuto();
   }
 
-  // 3. FAQ Accordion
+  // 3. FAQ Accordion & Category Tabs
   const faqItems = document.querySelectorAll('[data-faq-item]');
+  const faqTabs = document.querySelectorAll('[data-faq-tab]');
+
+  faqTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const targetCategory = tab.getAttribute('data-faq-tab');
+
+      faqTabs.forEach((otherTab) => {
+        const isCurrent = otherTab === tab;
+        otherTab.classList.toggle('is-active', isCurrent);
+        otherTab.setAttribute('aria-selected', isCurrent ? 'true' : 'false');
+      });
+
+      let openedFirst = false;
+      faqItems.forEach((item) => {
+        const matches = item.getAttribute('data-faq-category') === targetCategory;
+        item.hidden = !matches;
+        item.classList.remove('is-open');
+        const btn = item.querySelector('.faq-trigger');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+
+        if (matches && !openedFirst) {
+          item.classList.add('is-open');
+          if (btn) btn.setAttribute('aria-expanded', 'true');
+          openedFirst = true;
+        }
+      });
+    });
+  });
+
   faqItems.forEach((item) => {
     const trigger = item.querySelector('.faq-trigger');
     if (!trigger) return;

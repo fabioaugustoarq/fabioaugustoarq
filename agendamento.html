@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./assets/css/style.css?v=5">
+  <link rel="stylesheet" href="./assets/css/style.css?v=6">
   <link rel="icon" href="./favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
@@ -95,7 +95,7 @@
       <div class="services-cards-grid">
         <article class="service-card">
           <div class="service-card-img">
-            <img src="./assets/img/servicos/consultoria-inicial.jpg" alt="Consultoria Inicial">
+            <img src="./assets/img/servicos/consultoria-inicial.jpg?v=2" alt="Consultoria Inicial">
           </div>
           <div class="service-card-body">
             <h1 class="service-card-title">Consultoria Inicial</h1>
@@ -103,14 +103,14 @@
             <p class="service-card-meta">1 h · Reunião Online</p>
             <p class="service-card-desc">Obtenha uma avaliação inicial de seu projeto com nossa consultoria online. Fabio Augusto e sua equipe oferecerão insights valiosos e orientações para a concretização de sua ideia arquitetônica, considerando as melhores práticas com um toque brasileiro.</p>
             <div>
-              <button type="button" class="btn-rect-accent" data-service-book data-service-title="Consultoria Inicial" data-service-desc="Obtenha uma avaliação inicial de seu projeto com nossa consultoria online. Fabio Augusto e sua equipe oferecerão insights valiosos e orientações para a concretização de sua ideia arquitetônica, considerando as melhores práticas com um toque brasileiro.">Solicitar agendamento</button>
+              <button type="button" class="btn-rect-accent btn-dark-outline" data-service-book data-service-title="Consultoria Inicial" data-service-desc="Obtenha uma avaliação inicial de seu projeto com nossa consultoria online. Fabio Augusto e sua equipe oferecerão insights valiosos e orientações para a concretização de sua ideia arquitetônica, considerando as melhores práticas com um toque brasileiro.">Solicitar agendamento</button>
             </div>
           </div>
         </article>
 
         <article class="service-card">
           <div class="service-card-img">
-            <img src="./assets/img/servicos/design-de-interiores.jpg" alt="Design de Interiores">
+            <img src="./assets/img/servicos/design-de-interiores.jpg?v=2" alt="Design de Interiores">
           </div>
           <div class="service-card-body">
             <h2 class="service-card-title">Design de Interiores</h2>
@@ -118,14 +118,14 @@
             <p class="service-card-meta">1 h · Reunião Online</p>
             <p class="service-card-desc">Explore o design moderno e brasileiro para transformar ambientes da sua casa. Juntos, criaremos espaços que refletem seu estilo e funcionalidade desejados.</p>
             <div>
-              <button type="button" class="btn-rect-accent" data-service-book data-service-title="Design de Interiores" data-service-desc="Explore o design moderno e brasileiro para transformar ambientes da sua casa. Juntos, criaremos espaços que refletem seu estilo e funcionalidade desejados.">Solicitar agendamento</button>
+              <button type="button" class="btn-rect-accent btn-dark-outline" data-service-book data-service-title="Design de Interiores" data-service-desc="Explore o design moderno e brasileiro para transformar ambientes da sua casa. Juntos, criaremos espaços que refletem seu estilo e funcionalidade desejados.">Solicitar agendamento</button>
             </div>
           </div>
         </article>
 
         <article class="service-card">
           <div class="service-card-img">
-            <img src="./assets/img/servicos/projeto-arquitetonico.jpg" alt="Projeto Arquitetônico">
+            <img src="./assets/img/servicos/projeto-arquitetonico.jpg?v=2" alt="Projeto Arquitetônico">
           </div>
           <div class="service-card-body">
             <h2 class="service-card-title">Projeto Arquitetônico</h2>
@@ -133,13 +133,162 @@
             <p class="service-card-meta">1 h · Reunião Online</p>
             <p class="service-card-desc">Desenvolvimento de projetos arquitetônicos completos, desde a planta baixa até detalhes de acabamento, garantindo que suas especificações e necessidades sejam integralmente atendidas.</p>
             <div>
-              <button type="button" class="btn-rect-accent" data-service-book data-service-title="Projeto Arquitetônico" data-service-desc="Desenvolvimento de projetos arquitetônicos completos, desde a planta baixa até detalhes de acabamento, garantindo que suas especificações e necessidades sejam integralmente atendidas.">Solicitar agendamento</button>
+              <button type="button" class="btn-rect-accent btn-dark-outline" data-service-book data-service-title="Projeto Arquitetônico" data-service-desc="Desenvolvimento de projetos arquitetônicos completos, desde a planta baixa até detalhes de acabamento, garantindo que suas especificações e necessidades sejam integralmente atendidas.">Solicitar agendamento</button>
             </div>
           </div>
         </article>
       </div>
     </div>
   </main>
+
+  <!-- FAQ -->
+  <section class="section-block" id="faq">
+    <div class="container">
+      <h2 class="section-heading">Perguntas frequentes</h2>
+      <div class="faq-tabs" role="tablist" aria-label="Categorias de perguntas frequentes">
+        <button type="button" class="faq-tab-btn is-active" role="tab" aria-selected="true" data-faq-tab="geral">Geral</button>
+        <button type="button" class="faq-tab-btn" role="tab" aria-selected="false" data-faq-tab="atendimento">Atendimento e Prazos</button>
+        <button type="button" class="faq-tab-btn" role="tab" aria-selected="false" data-faq-tab="entregas">Entregas e Obra</button>
+        <button type="button" class="faq-tab-btn" role="tab" aria-selected="false" data-faq-tab="tipos">Tipos de Projeto</button>
+      </div>
+
+      <div class="faq-list">
+        <!-- Geral (3 perguntas) -->
+        <div class="faq-item is-open" data-faq-item="" data-faq-category="geral">
+          <button type="button" class="faq-trigger" aria-expanded="true">
+            <span>Quanto custa um projeto de reforma ou comércio?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-panel">
+            O valor varia conforme a metragem e a complexidade (se envolve demolição, marcenaria, projeto elétrico/hidráulico ou apenas ambientação). Após uma conversa rápida de diagnóstico no WhatsApp, enviamos uma proposta fechada e transparente, sem surpresas.
+          </div>
+        </div>
+
+        <div class="faq-item" data-faq-item="" data-faq-category="geral">
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span>Vocês atendem apenas em Barbacena?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-panel">
+            Atendemos presencialmente em Barbacena e cidades da região (Campo das Vertentes e Zona da Mata), além de consultorias e projetos 100% online para todo o Brasil.
+          </div>
+        </div>
+
+        <div class="faq-item" data-faq-item="" data-faq-category="geral">
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span>Ainda não sei se preciso de projeto completo. Posso fazer uma consultoria antes?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-panel">
+            Sim! A Consultoria Inicial é ideal para tirar dúvidas de layout, cores, iluminação ou viabilidade de um imóvel ou ponto comercial antes de investir na obra.
+          </div>
+        </div>
+
+        <!-- Atendimento e Prazos -->
+        <div class="faq-item" data-faq-item="" data-faq-category="atendimento" hidden>
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span>Como funciona o projeto 100% online?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-panel">
+            Tudo começa com uma reunião por vídeo para entender suas necessidades e objetivos. Enviamos um guia simples para medição do imóvel (ou usamos a planta da construtora), desenvolvemos o projeto em BIM com imagens 3D realistas e fazemos as reuniões de apresentação e aprovação online, entregando o caderno técnico completo em PDF para você executar com sua equipe local.
+          </div>
+        </div>
+
+        <div class="faq-item" data-faq-item="" data-faq-category="atendimento" hidden>
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span>Quais cidades vocês atendem de forma presencial?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-panel">
+            Atendemos presencialmente em Barbacena e em cidades da região do Campo das Vertentes e arredores, como Tiradentes, São João del-Rei, Prados, Antônio Carlos, Lavras e Juiz de Fora. Para outras localidades, realizamos o atendimento completo no formato online.
+          </div>
+        </div>
+
+        <div class="faq-item" data-faq-item="" data-faq-category="atendimento" hidden>
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span>Qual é o prazo médio para entrega do projeto?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-panel">
+            O prazo varia conforme o tamanho e a complexidade do projeto: projetos de interiores pontuais costumam levar de 3 a 5 semanas, enquanto reformas completas ou obras novas levam em média de 6 a 10 semanas — considerando reuniões de alinhamento e revisões. O cronograma exato é definido já na proposta.
+          </div>
+        </div>
+
+        <div class="faq-item" data-faq-item="" data-faq-category="atendimento" hidden>
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span>O projeto é planejado de acordo com o meu orçamento?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-panel">
+            Sim, desde o briefing inicial alinhamos a sua faixa de investimento disponível. Especificamos revestimentos, marcenaria, iluminação e soluções construtivas compatíveis com a sua realidade financeira, evitando surpresas e retrabalhos durante a execução.
+          </div>
+        </div>
+
+        <!-- Entregas e Obra -->
+        <div class="faq-item" data-faq-item="" data-faq-category="entregas" hidden>
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span>O que é entregue ao longo do projeto?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-panel">
+            Durante o desenvolvimento, você participa de etapas de estudo preliminar e visualização em 3D realista para aprovar cada escolha. Ao final, recebe o projeto executivo completo em PDF com plantas cotadas, layout, demolição/construção, pontos elétricos e hidráulicos, forro, iluminação, paginação de pisos, detalhamento de marcenaria e lista de materiais especificados.
+          </div>
+        </div>
+
+        <div class="faq-item" data-faq-item="" data-faq-category="entregas" hidden>
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span>Vocês fazem o acompanhamento da obra?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-panel">
+            O projeto executivo é contratado de forma independente, mas oferecemos o acompanhamento de obra como serviço opcional (por visitas técnicas programadas em Barbacena e região, ou suporte remoto para projetos online) para conferir se a execução está fiel ao que foi projetado.
+          </div>
+        </div>
+
+        <div class="faq-item" data-faq-item="" data-faq-category="entregas" hidden>
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span>Posso tirar dúvidas com vocês durante a execução da obra?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-panel">
+            Mesmo após a entrega final, você e sua equipe de obra contam com suporte para esclarecer dúvidas pontuais de leitura e interpretação das pranchas do projeto via WhatsApp.
+          </div>
+        </div>
+
+        <!-- Tipos de Projeto -->
+        <div class="faq-item" data-faq-item="" data-faq-category="tipos" hidden>
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span>O que está incluso em um projeto arquitetônico para construção do zero?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-panel">
+            Resolvemos toda a concepção da edificação do zero: implantação no terreno, insolação e ventilação (conforto térmico), distribuição dos ambientes, volumetria e fachadas em 3D, projeto legal para aprovação na prefeitura (quando necessário) e projeto executivo em BIM compatibilizado para guiar a construção com precisão.
+          </div>
+        </div>
+
+        <div class="faq-item" data-faq-item="" data-faq-category="tipos" hidden>
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span>Como funciona e o que abrange um projeto de reforma?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-panel">
+            Analisamos a estrutura existente para otimizar o layout, integração de ambientes, conforto e circulação. Entregamos o mapeamento completo de o que demolir e construir, adequação de pontos elétricos e hidráulicos, troca de revestimentos, forro, iluminação e acabamentos — tudo previsto antes de quebrar a primeira parede.
+          </div>
+        </div>
+
+        <div class="faq-item" data-faq-item="" data-faq-category="tipos" hidden>
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span>O que contempla um projeto de design de interiores?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-panel">
+            Cuidamos da estética, funcionalidade e ergonomia de cada ambiente: layout de mobiliário, projeto completo de marcenaria sob medida, desenho luminotécnico, escolha de cores, tecidos, revestimentos, marmoraria, louças, metais e ambientação decorativa, tudo visualizado em 3D realista antes da compra.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- Service Booking Modal -->
   <div class="modal-backdrop" data-service-modal role="dialog" aria-modal="true" aria-labelledby="modal-service-title">
@@ -149,7 +298,7 @@
       <p class="modal-meta">1 h · Reunião Online</p>
       <p class="modal-text" data-modal-desc></p>
       <div class="modal-actions">
-        <a href="https://wa.me/5532998522375?text=Ol%C3%A1!%20Tudo%20bem%3F%20Obrigado%20por%20entrar%20em%20contato!%0A%0APara%20eu%20preparar%20um%20atendimento%20direcionado%20para%20voc%C3%AA%2C%20me%20conta%20rapidinho%3A%0A%0A1.%20O%20espa%C3%A7o%20%C3%A9%20residencial%20(casa%2Fapto)%20ou%20comercial%20(loja%2C%20cl%C3%ADnica%2C%20escrit%C3%B3rio)%3F%0A%0A2.%20Fica%20em%20Barbacena%20ou%20outra%20cidade%3F%0A%0A3.%20Qual%20%C3%A9%20a%20metragem%20aproximada%20e%20sua%20ideia%20principal%20(reforma%20completa%2C%20ambiente%20espec%C3%ADfico%20ou%20consultoria)%3F%0A%0AAssim%20que%20me%20responder%2C%20j%C3%A1%20alinhamos%20os%20pr%C3%B3ximos%20passos!" target="_blank" rel="noopener noreferrer" class="btn-pill btn-accent" data-modal-whatsapp>Agendar pelo WhatsApp</a>
+        <a href="https://wa.me/5532998522375?text=Ol%C3%A1!%20Tudo%20bem%3F%20Obrigado%20por%20entrar%20em%20contato!%0A%0APara%20eu%20preparar%20um%20atendimento%20direcionado%20para%20voc%C3%AA%2C%20me%20conta%20rapidinho%3A%0A%0A1.%20O%20espa%C3%A7o%20%C3%A9%20residencial%20(casa%2Fapto)%20ou%20comercial%20(loja%2C%20cl%C3%ADnica%2C%20escrit%C3%B3rio)%3F%0A%0A2.%20Fica%20em%20Barbacena%20ou%20outra%20cidade%3F%0A%0A3.%20Qual%20%C3%A9%20a%20metragem%20aproximada%20e%20sua%20ideia%20principal%20(reforma%20completa%2C%20ambiente%20espec%C3%ADfico%20ou%20consultoria)%3F%0A%0AAssim%20que%20me%20responder%2C%20j%C3%A1%20alinhamos%20os%20pr%C3%B3ximos%20passos!" target="_blank" rel="noopener noreferrer" class="btn-pill btn-accent btn-dark-outline" data-modal-whatsapp>Agendar pelo WhatsApp</a>
         <button type="button" class="btn-pill btn-outline-accent" data-modal-close>Fechar</button>
       </div>
     </div>
@@ -192,6 +341,6 @@
     </div>
   </footer>
 
-  <script src="./assets/js/main.js"></script>
+  <script src="./assets/js/main.js?v=5"></script>
 </body>
 </html>

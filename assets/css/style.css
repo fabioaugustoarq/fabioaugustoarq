@@ -316,13 +316,15 @@ button {
   color: #ffffff;
 }
 
-[data-theme="dark"] .btn-accent.btn-dark-outline {
+[data-theme="dark"] .btn-accent.btn-dark-outline,
+[data-theme="dark"] .btn-rect-accent.btn-dark-outline {
   background-color: transparent;
   color: var(--accent);
   border: 1px solid var(--accent);
 }
 
-[data-theme="dark"] .btn-accent.btn-dark-outline:hover {
+[data-theme="dark"] .btn-accent.btn-dark-outline:hover,
+[data-theme="dark"] .btn-rect-accent.btn-dark-outline:hover {
   background-color: var(--accent);
   color: #ffffff;
 }
@@ -621,6 +623,9 @@ button {
    ========================================================================== */
 
 .faq-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
   border-bottom: 1px solid var(--border);
   margin-bottom: 24px;
 }
@@ -628,10 +633,29 @@ button {
 .faq-tab-btn {
   display: inline-block;
   padding: 10px 4px 12px;
+  font-family: inherit;
   font-size: 15px;
   font-weight: 500;
+  color: var(--ink-muted);
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  cursor: pointer;
+  transition: color var(--transition), border-color var(--transition);
+}
+
+.faq-tab-btn:hover,
+.faq-tab-btn.is-active {
   color: var(--accent);
-  border-bottom: 2px solid var(--accent);
+}
+
+.faq-tab-btn.is-active {
+  border-bottom-color: var(--accent);
+}
+
+.faq-item[hidden] {
+  display: none;
 }
 
 .faq-list {
@@ -1002,6 +1026,7 @@ button {
   font-size: 14.5px;
   line-height: 1.6;
   color: var(--ink-muted);
+  text-align: justify;
   margin-bottom: 22px;
   flex: 1;
 }

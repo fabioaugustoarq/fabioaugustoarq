@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head>
+<html lang="pt-BR" data-theme="dark"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Fabio Augusto Arq+Int | Arquiteto em Barbacena, MG — Reformas, Projetos e Interiores</title>
@@ -58,7 +58,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
   <script>(function(){try{var t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2JP5398FQR"></script>
+  <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-2JP5398FQR"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
@@ -93,9 +93,9 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
         </a>
         </div>
-        <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Ativar modo escuro" title="Alternar tema claro/escuro">
-          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        <button type="button" class="theme-toggle" data-theme-toggle="" aria-pressed="true" aria-label="Ativar modo claro" title="Alternar tema claro/escuro">
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
         </button>
 
       <button type="button" class="menu-toggle" data-menu-toggle="" aria-expanded="false" aria-label="Abrir menu">
@@ -122,11 +122,11 @@
         </a>
       </div>
     </div>
-  </header>
+  </div></header>
 
   <main>
     <!-- Hero Section -->
-    <section class="hero-section">
+    <section class="hero-section" style="padding-bottom: 21px;">
       <div class="container">
         <div class="hero-split">
           <h1 class="hero-title">Reforma Residencial e Comercial em Barbacena, sem surpresas na obra!</h1>
@@ -176,13 +176,14 @@
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
           </button>
         </div>
+        <p class="carousel-note" style="margin-top: 14px; text-align: center; font-size: 13.5px; color: var(--ink-muted);">Esses são alguns dos projetos desenvolvidos pelo escritório — clique em qualquer imagem para ver mais detalhes.</p>
       </div>
     </section>
 
     <!-- Value Proposition -->
     <section class="section-block">
       <div class="container">
-        <h2 class="section-heading">Mais do que estética: segurança técnica do papel à execução.</h2>
+        <h2 class="section-heading" style="width: 1130px; max-width: 100%;">Mais do que estética: segurança técnica do papel à execução.</h2>
         <div class="grid-3">
           <article class="feature-item">
             <div class="feature-header">
@@ -327,12 +328,16 @@
     <section class="section-block" id="faq" style="padding-bottom: 17px;">
       <div class="container" data-tx="-4" data-ty="-44" style="transform: translate(-4px, -44px);">
         <h2 class="section-heading">Perguntas frequentes</h2>
-        <div class="faq-tabs">
-          <span class="faq-tab-btn">Geral</span>
+        <div class="faq-tabs" role="tablist" aria-label="Categorias de perguntas frequentes">
+          <button type="button" class="faq-tab-btn is-active" role="tab" aria-selected="true" data-faq-tab="geral">Geral</button>
+          <button type="button" class="faq-tab-btn" role="tab" aria-selected="false" data-faq-tab="atendimento">Atendimento e Prazos</button>
+          <button type="button" class="faq-tab-btn" role="tab" aria-selected="false" data-faq-tab="entregas">Entregas e Obra</button>
+          <button type="button" class="faq-tab-btn" role="tab" aria-selected="false" data-faq-tab="tipos">Tipos de Projeto</button>
         </div>
 
         <div class="faq-list">
-          <div class="faq-item is-open" data-faq-item="">
+          <!-- Geral (3 perguntas) -->
+          <div class="faq-item is-open" data-faq-item="" data-faq-category="geral">
             <button type="button" class="faq-trigger" aria-expanded="true">
               <span>Quanto custa um projeto de reforma ou comércio?</span>
               <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
@@ -342,23 +347,126 @@
             </div>
           </div>
 
-          <div class="faq-item" data-faq-item="">
+          <div class="faq-item" data-faq-item="" data-faq-category="geral">
             <button type="button" class="faq-trigger" aria-expanded="false">
               <span>Vocês atendem apenas em Barbacena?</span>
               <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
             </button>
             <div class="faq-panel">
-              Atendemos em Barbacena e cidades vizinhas da região (como Tiradentes, São João del-Rei, Prados e Antônio Carlos), além de consultorias e projetos 100% online.
+              Atendemos presencialmente em Barbacena e cidades da região (Campo das Vertentes e Zona da Mata), além de consultorias e projetos 100% online para todo o Brasil.
             </div>
           </div>
 
-          <div class="faq-item" data-faq-item="">
+          <div class="faq-item" data-faq-item="" data-faq-category="geral">
             <button type="button" class="faq-trigger" aria-expanded="false">
               <span>Ainda não sei se preciso de projeto completo. Posso fazer uma consultoria antes?</span>
               <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
             </button>
             <div class="faq-panel">
-              Sim! A Consultoria Express é ideal para tirar dúvidas de layout, cores, iluminação ou viabilidade de um ponto comercial antes de investir na obra.
+              Sim! A Consultoria Inicial é ideal para tirar dúvidas de layout, cores, iluminação ou viabilidade de um imóvel ou ponto comercial antes de investir na obra.
+            </div>
+          </div>
+
+          <!-- Atendimento e Prazos -->
+          <div class="faq-item" data-faq-item="" data-faq-category="atendimento" hidden="">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Como funciona o projeto 100% online?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-panel">
+              Tudo começa com uma reunião por vídeo para entender suas necessidades e objetivos. Enviamos um guia simples para medição do imóvel (ou usamos a planta da construtora), desenvolvemos o projeto em BIM com imagens 3D realistas e fazemos as reuniões de apresentação e aprovação online, entregando o caderno técnico completo em PDF para você executar com sua equipe local.
+            </div>
+          </div>
+
+          <div class="faq-item" data-faq-item="" data-faq-category="atendimento" hidden="">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Quais cidades vocês atendem de forma presencial?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-panel">
+              Atendemos presencialmente em Barbacena e em cidades da região do Campo das Vertentes e arredores, como Tiradentes, São João del-Rei, Prados, Antônio Carlos, Lavras e Juiz de Fora. Para outras localidades, realizamos o atendimento completo no formato online.
+            </div>
+          </div>
+
+          <div class="faq-item" data-faq-item="" data-faq-category="atendimento" hidden="">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Qual é o prazo médio para entrega do projeto?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-panel">
+              O prazo varia conforme o tamanho e a complexidade do projeto: projetos de interiores pontuais costumam levar de 3 a 5 semanas, enquanto reformas completas ou obras novas levam em média de 6 a 10 semanas — considerando reuniões de alinhamento e revisões. O cronograma exato é definido já na proposta.
+            </div>
+          </div>
+
+          <div class="faq-item" data-faq-item="" data-faq-category="atendimento" hidden="">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>O projeto é planejado de acordo com o meu orçamento?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-panel">
+              Sim, desde o briefing inicial alinhamos a sua faixa de investimento disponível. Especificamos revestimentos, marcenaria, iluminação e soluções construtivas compatíveis com a sua realidade financeira, evitando surpresas e retrabalhos durante a execução.
+            </div>
+          </div>
+
+          <!-- Entregas e Obra -->
+          <div class="faq-item" data-faq-item="" data-faq-category="entregas" hidden="">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>O que é entregue ao longo do projeto?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-panel">
+              Durante o desenvolvimento, você participa de etapas de estudo preliminar e visualização em 3D realista para aprovar cada escolha. Ao final, recebe o projeto executivo completo em PDF com plantas cotadas, layout, demolição/construção, pontos elétricos e hidráulicos, forro, iluminação, paginação de pisos, detalhamento de marcenaria e lista de materiais especificados.
+            </div>
+          </div>
+
+          <div class="faq-item" data-faq-item="" data-faq-category="entregas" hidden="">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Vocês fazem o acompanhamento da obra?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-panel">
+              O projeto executivo é contratado de forma independente, mas oferecemos o acompanhamento de obra como serviço opcional (por visitas técnicas programadas em Barbacena e região, ou suporte remoto para projetos online) para conferir se a execução está fiel ao que foi projetado.
+            </div>
+          </div>
+
+          <div class="faq-item" data-faq-item="" data-faq-category="entregas" hidden="">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Posso tirar dúvidas com vocês durante a execução da obra?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-panel">
+              Mesmo após a entrega final, você e sua equipe de obra contam com suporte para esclarecer dúvidas pontuais de leitura e interpretação das pranchas do projeto via WhatsApp.
+            </div>
+          </div>
+
+          <!-- Tipos de Projeto -->
+          <div class="faq-item" data-faq-item="" data-faq-category="tipos" hidden="">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>O que está incluso em um projeto arquitetônico para construção do zero?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-panel">
+              Resolvemos toda a concepção da edificação do zero: implantação no terreno, insolação e ventilação (conforto térmico), distribuição dos ambientes, volumetria e fachadas em 3D, projeto legal para aprovação na prefeitura (quando necessário) e projeto executivo em BIM compatibilizado para guiar a construção com precisão.
+            </div>
+          </div>
+
+          <div class="faq-item" data-faq-item="" data-faq-category="tipos" hidden="">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Como funciona e o que abrange um projeto de reforma?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-panel">
+              Analisamos a estrutura existente para otimizar o layout, integração de ambientes, conforto e circulação. Entregamos o mapeamento completo de o que demolir e construir, adequação de pontos elétricos e hidráulicos, troca de revestimentos, forro, iluminação e acabamentos — tudo previsto antes de quebrar a primeira parede.
+            </div>
+          </div>
+
+          <div class="faq-item" data-faq-item="" data-faq-category="tipos" hidden="">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>O que contempla um projeto de design de interiores?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-panel">
+              Cuidamos da estética, funcionalidade e ergonomia de cada ambiente: layout de mobiliário, projeto completo de marcenaria sob medida, desenho luminotécnico, escolha de cores, tecidos, revestimentos, marmoraria, louças, metais e ambientação decorativa, tudo visualizado em 3D realista antes da compra.
             </div>
           </div>
         </div>
@@ -530,7 +638,7 @@
       }
     })();
   </script>
-  <script src="./assets/js/main.js?v=4"></script>
+  <script src="./assets/js/main.js?v=5"></script>
 
 
 </body></html>
