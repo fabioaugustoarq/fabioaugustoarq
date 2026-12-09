@@ -240,11 +240,53 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 6. Track WhatsApp CTA clicks in Google Analytics 4
+  // 6. Track key CTA & engagement clicks in Google Analytics 4
+  const trackEvent = (eventName, params) => {
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', eventName, params);
+    }
+  };
+
   document.addEventListener('click', (e) => {
-    const link = e.target.closest('a[href*="wa.me"]');
-    if (link && typeof window.gtag === 'function') {
-      window.gtag('event', 'whatsapp_click', {
+    const waLink = e.target.closest('a[href*="wa.me"]');
+    if (waLink) {
+      trackEvent('whatsapp_click', {
+        event_category: 'engagement',
+        event_label: window.location.pathname
+      });
+      return;
+    }
+
+    const serviceBtn = e.target.closest('[data-service-book]');
+    if (serviceBtn) {
+      trackEvent('agendamento_click', {
+        event_category: 'engagement',
+        event_label: serviceBtn.getAttribute('data-service-title') || window.location.pathname
+      });
+      return;
+    }
+
+    const igLink = e.target.closest('a[href*="instagram.com"]');
+    if (igLink) {
+      trackEvent('instagram_click', {
+        event_category: 'engagement',
+        event_label: window.location.pathname
+      });
+      return;
+    }
+
+    const projectLink = e.target.closest('a.project-card, a.carousel-slide');
+    if (projectLink) {
+      trackEvent('portfolio_project_click', {
+        event_category: 'engagement',
+        event_label: projectLink.getAttribute('href') || window.location.pathname
+      });
+      return;
+    }
+
+    const cauLink = e.target.closest('a[href*="caubr.gov.br"]');
+    if (cauLink) {
+      trackEvent('cau_profile_click', {
         event_category: 'engagement',
         event_label: window.location.pathname
       });
