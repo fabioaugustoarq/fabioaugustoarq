@@ -13,10 +13,10 @@ window.PROJETOS = [
       'Cada detalhe, do desenho contemporâneo aos materiais, foi pensado para unir o conforto de uma casa de alto padrão à beleza natural do lugar.'
     ],
     images: [
-      './assets/img/01-casa-a-a/01-6455bafe.png',
-      './assets/img/01-casa-a-a/02-bdcbcc7e.png',
-      './assets/img/01-casa-a-a/03-9afd2b70.png',
-      './assets/img/01-casa-a-a/04-d1b480f8.png'
+      './assets/img/01-casa-a-a/01-6455bafe.jpg',
+      './assets/img/01-casa-a-a/02-bdcbcc7e.jpg',
+      './assets/img/01-casa-a-a/03-9afd2b70.jpg',
+      './assets/img/01-casa-a-a/04-d1b480f8.jpg'
     ]
   },
   {
@@ -33,10 +33,10 @@ window.PROJETOS = [
       'O resultado é uma casa moderna e acolhedora, onde tudo foi pensado para o convívio, do lazer em família à rotina da casa.'
     ],
     images: [
-      './assets/img/02-casa-a-ma/01-6390dcd8.png',
-      './assets/img/02-casa-a-ma/02-b171baf4.png',
-      './assets/img/02-casa-a-ma/03-cc665c39.png',
-      './assets/img/02-casa-a-ma/04-88b39e25.png'
+      './assets/img/02-casa-a-ma/01-6390dcd8.jpg',
+      './assets/img/02-casa-a-ma/02-b171baf4.jpg',
+      './assets/img/02-casa-a-ma/03-cc665c39.jpg',
+      './assets/img/02-casa-a-ma/04-88b39e25.jpg'
     ]
   },
   {
@@ -54,9 +54,9 @@ window.PROJETOS = [
     ],
     images: [
       './assets/img/05-chacara-e/01-bd039fb3.jpg',
-      './assets/img/05-chacara-e/02-f112bfd5.png',
-      './assets/img/05-chacara-e/03-f766f120.png',
-      './assets/img/05-chacara-e/04-f028f4b4.png'
+      './assets/img/05-chacara-e/02-f112bfd5.jpg',
+      './assets/img/05-chacara-e/03-f766f120.jpg',
+      './assets/img/05-chacara-e/04-f028f4b4.jpg'
     ]
   },
   {
@@ -73,10 +73,10 @@ window.PROJETOS = [
       'Simplicidade e funcionalidade em equilíbrio. Um escritório elegante, sem excessos, feito para a rotina de quem trabalha em casa.'
     ],
     images: [
-      './assets/img/06-escritorio-jv/01-5c4bff1a.png',
-      './assets/img/06-escritorio-jv/02-7605540c.png',
-      './assets/img/06-escritorio-jv/03-b34d22b0.png',
-      './assets/img/06-escritorio-jv/04-2595c3cd.png'
+      './assets/img/06-escritorio-jv/01-5c4bff1a.jpg',
+      './assets/img/06-escritorio-jv/02-7605540c.jpg',
+      './assets/img/06-escritorio-jv/03-b34d22b0.jpg',
+      './assets/img/06-escritorio-jv/04-2595c3cd.jpg'
     ]
   },
   {
@@ -93,8 +93,8 @@ window.PROJETOS = [
       'Para o lazer, a área gourmet e o quintal com Jacuzzi completam o projeto: um lugar para relaxar e aproveitar a casa em todos os momentos.'
     ],
     images: [
-      './assets/img/04-casa-n-b/01-ccbcfce8.png',
-      './assets/img/04-casa-n-b/02-93095526.png'
+      './assets/img/04-casa-n-b/01-ccbcfce8.jpg',
+      './assets/img/04-casa-n-b/02-93095526.jpg'
     ]
   },
   {
@@ -111,10 +111,10 @@ window.PROJETOS = [
       'O resultado é um apartamento que parece maior do que é: organizado, aconchegante e com a cara dos donos.'
     ],
     images: [
-      './assets/img/09-apartamento-m-v/01-40d3bc9d.png',
-      './assets/img/09-apartamento-m-v/02-2b51504a.png',
-      './assets/img/09-apartamento-m-v/03-73ed48b5.png',
-      './assets/img/09-apartamento-m-v/04-faace69f.png'
+      './assets/img/09-apartamento-m-v/01-40d3bc9d.jpg',
+      './assets/img/09-apartamento-m-v/02-2b51504a.jpg',
+      './assets/img/09-apartamento-m-v/03-73ed48b5.jpg',
+      './assets/img/09-apartamento-m-v/04-faace69f.jpg'
     ]
   },
   {
@@ -131,10 +131,10 @@ window.PROJETOS = [
       'Berço, papel de parede de folhagens, quadros de bichinhos e móveis em amarelo compõem um ambiente lúdico e acolhedor, pronto para receber o bebê e crescer com ele.'
     ],
     images: [
-      './assets/img/08-quarto-safari/01-a83bdc8d.png',
-      './assets/img/08-quarto-safari/02-b6531b67.png',
-      './assets/img/08-quarto-safari/03-17cc3909.png',
-      './assets/img/08-quarto-safari/04-6ebcb9cc.png'
+      './assets/img/08-quarto-safari/01-a83bdc8d.jpg',
+      './assets/img/08-quarto-safari/02-b6531b67.jpg',
+      './assets/img/08-quarto-safari/03-17cc3909.jpg',
+      './assets/img/08-quarto-safari/04-6ebcb9cc.jpg'
     ]
   },
   {
@@ -152,7 +152,7 @@ window.PROJETOS = [
     ],
     images: [
       './assets/img/07-cozinha-g-c/01-de188088.jpg',
-      './assets/img/07-cozinha-g-c/02-f2648b45.png'
+      './assets/img/07-cozinha-g-c/02-f2648b45.jpg'
     ]
   },
   {
@@ -169,10 +169,10 @@ window.PROJETOS = [
       'A prova de que espaço reduzido não é desculpa para abrir mão de beleza e conforto. É só projetar com inteligência.'
     ],
     images: [
-      './assets/img/03-closet-f-r/01-03fefb22.png',
-      './assets/img/03-closet-f-r/02-1218a7c9.png',
-      './assets/img/03-closet-f-r/03-e89a7ab1.png',
-      './assets/img/03-closet-f-r/04-0423c6ef.png'
+      './assets/img/03-closet-f-r/01-03fefb22.jpg',
+      './assets/img/03-closet-f-r/02-1218a7c9.jpg',
+      './assets/img/03-closet-f-r/03-e89a7ab1.jpg',
+      './assets/img/03-closet-f-r/04-0423c6ef.jpg'
     ]
   }
 ];

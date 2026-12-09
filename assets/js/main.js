@@ -96,10 +96,9 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     let autoTimer = null;
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const startAuto = () => {
-      if (prefersReduced || autoTimer) return;
+      if (autoTimer) return;
       autoTimer = setInterval(() => scrollByCard(1), 3500);
     };
 
