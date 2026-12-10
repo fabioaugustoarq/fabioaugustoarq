@@ -17,5 +17,5 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://fabioaugustoarq.com.br/sitemap.xml
-# LLMs summary: https://fabioaugustoarq.com.br/llms.txt
+Sitemap: https://fabioaugusto.arq.br/sitemap.xml
+# LLMs summary: https://fabioaugusto.arq.br/llms.txt
