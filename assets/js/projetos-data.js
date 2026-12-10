@@ -97,10 +97,10 @@ window.PROJETOS = [
       'Simplicidade e funcionalidade em equilíbrio. Um escritório elegante, sem excessos, feito para a rotina de quem trabalha em casa.'
     ],
     images: [
-      './assets/img/06-escritorio-jv/01-5c4bff1a.jpg',
-      './assets/img/06-escritorio-jv/02-7605540c.jpg',
-      './assets/img/06-escritorio-jv/03-b34d22b0.jpg',
-      './assets/img/06-escritorio-jv/04-2595c3cd.jpg'
+      './assets/img/06-escritorio-jv/01-bancada-iluminacao.jpg',
+      './assets/img/06-escritorio-jv/02-vista-geral-sofa.jpg',
+      './assets/img/06-escritorio-jv/03-bancada-diagonal.jpg',
+      './assets/img/06-escritorio-jv/04-bancada-luz-natural.jpg'
     ]
   },
   {
