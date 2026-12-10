@@ -135,10 +135,11 @@ window.PROJETOS = [
       'O resultado é um apartamento que parece maior do que é: organizado, aconchegante e com a cara dos donos.'
     ],
     images: [
-      './assets/img/09-apartamento-m-v/01-40d3bc9d.jpg',
-      './assets/img/09-apartamento-m-v/02-2b51504a.jpg',
-      './assets/img/09-apartamento-m-v/03-73ed48b5.jpg',
-      './assets/img/09-apartamento-m-v/04-faace69f.jpg'
+      './assets/img/09-apartamento-m-v/01-sala-integrada.jpg',
+      './assets/img/09-apartamento-m-v/02-sala-estar-ripa.jpg',
+      './assets/img/09-apartamento-m-v/03-painel-tv.jpg',
+      './assets/img/09-apartamento-m-v/04-sala-jantar-espelho.jpg',
+      './assets/img/09-apartamento-m-v/05-detalhe-estante.jpg'
     ]
   },
   {
