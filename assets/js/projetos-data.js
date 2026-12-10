@@ -55,10 +55,12 @@ window.PROJETOS = [
       'O resultado é uma casa moderna e acolhedora, onde tudo foi pensado para o convívio, do lazer em família à rotina da casa.'
     ],
     images: [
-      './assets/img/02-casa-a-ma/01-6390dcd8.jpg',
-      './assets/img/02-casa-a-ma/02-b171baf4.jpg',
-      './assets/img/02-casa-a-ma/03-cc665c39.jpg',
-      './assets/img/02-casa-a-ma/04-88b39e25.jpg'
+      './assets/img/02-casa-a-ma/06-fachada-rua-frontal.jpg',
+      './assets/img/02-casa-a-ma/05-fachada-ampla-fusca.jpg',
+      './assets/img/02-casa-a-ma/01-garagem-fusca.jpg',
+      './assets/img/02-casa-a-ma/02-fachada-rua-obliqua.jpg',
+      './assets/img/02-casa-a-ma/03-entrada-sem-carro.jpg',
+      './assets/img/02-casa-a-ma/04-detalhe-jardim-janela.jpg'
     ]
   },
   {

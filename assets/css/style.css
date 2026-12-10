@@ -3,25 +3,6 @@
    ========================================================================== */
 
 :root {
-  --bg: #ffffff;
-  --surface: #f7f7f7;
-  --border: #e0e0e0;
-  --ink: #1a1a1a;
-  --ink-muted: #4d4d4d;
-  --accent: #ff6b00;
-  --accent-hover: #e55f00;
-  --accent-soft: #fff5ee;
-
-  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --container-max: 1240px;
-  --gutter: clamp(20px, 4vw, 48px);
-  --radius-pill: 999px;
-  --radius-sm: 4px;
-  --transition: 0.22s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  color-scheme: light;
-}
-
-[data-theme="dark"] {
   --bg: #111111;
   --surface: #1b1b1b;
   --border: #2c2c2c;
@@ -30,6 +11,13 @@
   --accent: #ff7a1a;
   --accent-hover: #ff8f3d;
   --accent-soft: rgba(255, 122, 26, 0.14);
+
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --container-max: 1240px;
+  --gutter: clamp(20px, 4vw, 48px);
+  --radius-pill: 999px;
+  --radius-sm: 4px;
+  --transition: 0.22s cubic-bezier(0.25, 0.46, 0.45, 0.94);
   color-scheme: dark;
 }
 
@@ -95,14 +83,10 @@ button {
   position: sticky;
   top: 0;
   z-index: 100;
-  background-color: rgba(255, 255, 255, 0.96);
+  background-color: rgba(17, 17, 17, 0.94);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border);
   transition: background-color 0.25s ease, border-color 0.25s ease;
-}
-
-[data-theme="dark"] .site-header {
-  background-color: rgba(17, 17, 17, 0.94);
 }
 
 .header-inner {
@@ -123,10 +107,6 @@ button {
   height: 44px;
   width: auto;
   object-fit: contain;
-  transition: filter var(--transition);
-}
-
-[data-theme="dark"] .brand-logo {
   filter: invert(1) brightness(1.05);
 }
 
@@ -211,40 +191,6 @@ button {
   flex-shrink: 0;
 }
 
-.theme-toggle {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--ink-muted);
-  border: 1px solid var(--border);
-  background-color: var(--surface);
-  transition: color var(--transition), border-color var(--transition), background-color var(--transition), transform var(--transition);
-}
-
-.theme-toggle:hover {
-  color: var(--accent);
-  border-color: var(--accent);
-  transform: translateY(-1px);
-}
-
-.theme-toggle svg {
-  width: 17px;
-  height: 17px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.7;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.theme-toggle .icon-sun { display: none; }
-.theme-toggle .icon-moon { display: block; }
-[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
-[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
-
 /* Mobile Menu Button */
 .menu-toggle {
   display: none;
@@ -321,15 +267,15 @@ button {
   color: #ffffff;
 }
 
-[data-theme="dark"] .btn-accent.btn-dark-outline,
-[data-theme="dark"] .btn-rect-accent.btn-dark-outline {
+.btn-accent.btn-dark-outline,
+.btn-rect-accent.btn-dark-outline {
   background-color: transparent;
   color: var(--accent);
   border: 1px solid var(--accent);
 }
 
-[data-theme="dark"] .btn-accent.btn-dark-outline:hover,
-[data-theme="dark"] .btn-rect-accent.btn-dark-outline:hover {
+.btn-accent.btn-dark-outline:hover,
+.btn-rect-accent.btn-dark-outline:hover {
   background-color: var(--accent);
   color: #ffffff;
 }
@@ -456,7 +402,7 @@ button {
   width: 42px;
   height: 42px;
   border-radius: 50%;
-  background-color: rgba(255, 255, 255, 0.94);
+  background-color: rgba(27, 27, 27, 0.92);
   color: var(--ink);
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
   display: flex;
@@ -467,16 +413,8 @@ button {
 }
 
 .carousel-btn:hover {
-  background-color: #ffffff;
-  transform: translateY(-50%) scale(1.06);
-}
-
-[data-theme="dark"] .carousel-btn {
-  background-color: rgba(27, 27, 27, 0.92);
-}
-
-[data-theme="dark"] .carousel-btn:hover {
   background-color: #262626;
+  transform: translateY(-50%) scale(1.06);
 }
 
 .carousel-btn.prev { left: 12px; }
@@ -1137,17 +1075,12 @@ button {
   width: 42px;
   height: 42px;
   border-radius: 50%;
-  background: #ffffff;
-  color: var(--ink);
+  background: #262626;
+  color: #f3f3f3;
   font-size: 24px;
   display: flex;
   align-items: center;
   justify-content: center;
-}
-
-[data-theme="dark"] .lightbox-close {
-  background: #262626;
-  color: #f3f3f3;
 }
 
 /* ==========================================================================
