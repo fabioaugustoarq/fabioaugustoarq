@@ -167,6 +167,37 @@
       if (!post) return;
 
       document.title = post.title + ' | Blog — Fabio Augusto Arq+Int';
+      const metaDesc = document.querySelector('meta[name="description"]');
+      if (metaDesc && post.excerpt) metaDesc.setAttribute('content', post.excerpt);
+
+      const ldScript = document.createElement('script');
+      ldScript.type = 'application/ld+json';
+      ldScript.textContent = JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'Article',
+        headline: post.title,
+        description: post.excerpt || '',
+        image: post.image ? new URL(post.image, 'https://fabioaugusto.arq.br/').href : 'https://fabioaugusto.arq.br/assets/img/gerais/og-logo.jpg?v=2',
+        author: {
+          '@type': 'Person',
+          name: 'Fábio Augusto D. Campos',
+          url: 'https://fabioaugusto.arq.br/'
+        },
+        publisher: {
+          '@type': 'Organization',
+          name: 'Fabio Augusto Arq+Int',
+          logo: {
+            '@type': 'ImageObject',
+            url: 'https://fabioaugusto.arq.br/assets/img/gerais/logo-fabio-augusto.png'
+          }
+        },
+        mainEntityOfPage: {
+          '@type': 'WebPage',
+          '@id': 'https://fabioaugusto.arq.br/artigo.html?slug=' + encodeURIComponent(post.slug)
+        }
+      });
+      document.head.appendChild(ldScript);
+
       document.getElementById('art-breadcrumb').textContent = post.category;
       document.getElementById('art-cat').textContent = post.category;
       document.getElementById('art-date').textContent = post.date;
