@@ -117,8 +117,9 @@ window.PROJETOS = [
       'Para o lazer, a área gourmet e o quintal com Jacuzzi completam o projeto: um lugar para relaxar e aproveitar a casa em todos os momentos.'
     ],
     images: [
-      './assets/img/04-casa-n-b/01-ccbcfce8.jpg',
-      './assets/img/04-casa-n-b/02-93095526.jpg'
+      './assets/img/04-casa-n-b/01-fachada-dia.jpg',
+      './assets/img/04-casa-n-b/02-fachada-noturna.jpg',
+      './assets/img/04-casa-n-b/03-detalhe-fachada.jpg'
     ]
   },
   {
