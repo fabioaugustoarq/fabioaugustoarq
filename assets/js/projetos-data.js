@@ -1,5 +1,25 @@
 window.PROJETOS = [
   {
+    slug: 'sala-v-e',
+    title: 'Sala V+E',
+    category: 'interiores',
+    location: 'Juiz de Fora, MG',
+    year: '2026',
+    type: 'Projeto de Interiores',
+    excerpt: 'Um espaço pensado para quem busca aproveitar seus hobbies sem abrir mão do conforto. Estação de trabalho e entretenimento completa integrada à sala de TV, com design geométrico, madeira natural, cimento queimado e marcenaria fosca em tons escuros.',
+    paragraphs: [
+      'Um espaço pensado para quem busca aproveitar seus hobbies sem abrir mão do conforto. Este projeto une uma estação de trabalho e entretenimento completa a uma sala de TV, com design geométrico e uma combinação sofisticada de materiais: piso e detalhes em madeira natural, painéis em cimento queimado e marcenaria fosca em tons escuros.',
+      'A iluminação linear e indireta nas prateleiras valoriza os volumes geométricos e cria diferentes cenários — do foco durante o trabalho ao clima acolhedor para jogar ou assistir a filmes.'
+    ],
+    images: [
+      './assets/img/11-sala-v-e/01-vista-geral-sala.jpg',
+      './assets/img/11-sala-v-e/02-estacao-trabalho.jpg',
+      './assets/img/11-sala-v-e/03-painel-tv-cimento.jpg',
+      './assets/img/11-sala-v-e/04-sala-tv-angulo.jpg',
+      './assets/img/11-sala-v-e/05-area-sofa-quadro.jpg'
+    ]
+  },
+  {
     slug: 'casa-d-m',
     title: 'Casa D+M',
     category: 'residenciais',
