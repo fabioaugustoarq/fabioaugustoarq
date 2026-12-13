@@ -97,10 +97,14 @@ window.PROJETOS = [
       'Um projeto simples na forma e generoso na sensação: a natureza como parte da casa.'
     ],
     images: [
-      './assets/img/05-chacara-e/01-bd039fb3.jpg',
-      './assets/img/05-chacara-e/02-f112bfd5.jpg',
-      './assets/img/05-chacara-e/03-f766f120.jpg',
-      './assets/img/05-chacara-e/04-f028f4b4.jpg'
+      './assets/img/05-chacara-e/04-piscina-escadaria-dia.jpg',
+      './assets/img/05-chacara-e/06-piscina-escadaria-entardecer.jpg',
+      './assets/img/05-chacara-e/08-fachada-entrada-dia.jpg',
+      './assets/img/05-chacara-e/07-pergola-jardim.jpg',
+      './assets/img/05-chacara-e/05-garagem-entardecer.jpg',
+      './assets/img/05-chacara-e/01-quarto-penteadeira.jpg',
+      './assets/img/05-chacara-e/02-quarto-janela.jpg',
+      './assets/img/05-chacara-e/03-quarto-tv-armarios.jpg'
     ]
   },
   {
