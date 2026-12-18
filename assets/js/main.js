@@ -175,24 +175,326 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (serviceModal && serviceTriggers.length) {
     const modalTitle = serviceModal.querySelector('[data-modal-title]');
-    const modalDesc = serviceModal.querySelector('[data-modal-desc]');
-    const modalWhatsapp = serviceModal.querySelector('[data-modal-whatsapp]');
+    const bookingForm = serviceModal.querySelector('[data-booking-form]');
+    const bookingFields = serviceModal.querySelector('[data-booking-fields]');
+    const WHATSAPP_NUMBER = '5532998522375';
+
+    const BOOKING_FORMS = {
+      consultoria: {
+        fields: [
+          { name: 'nome', label: 'Nome completo', type: 'text', placeholder: 'Seu nome completo' },
+          { name: 'localizacao', label: 'Localização', type: 'text', placeholder: 'Cidade / Estado' },
+          {
+            name: 'tipologia',
+            label: 'Qual a tipologia do imóvel ou espaço?',
+            type: 'select',
+            placeholder: 'Selecione uma opção',
+            options: [
+              'Residencial (Casa / Apartamento)',
+              'Comercial (Loja / Clínica / Escritório / Restaurante)',
+              'Terreno ou imóvel em avaliação para compra',
+              'Outro tipo de espaço'
+            ]
+          },
+          {
+            name: 'momento',
+            label: 'Qual é o momento atual do projeto?',
+            type: 'select',
+            placeholder: 'Selecione uma opção',
+            options: [
+              'estou avaliando ideias e viabilidade',
+              'vou reformar um espaço existente',
+              'vou construir do zero',
+              'preciso de orientação pontual (layout, cores, iluminação ou fachada)'
+            ]
+          },
+          {
+            name: 'tamanho',
+            label: 'Qual o tamanho aproximado do espaço?',
+            type: 'text',
+            fullWidth: true,
+            placeholder: 'Exemplo: 25m², apartamento de 80m² ou terreno 10x25m'
+          },
+          {
+            name: 'objetivo',
+            label: 'Qual é a sua principal dúvida ou objetivo para a consultoria?',
+            type: 'textarea',
+            placeholder: 'Conte brevemente o que gostaria de avaliar na reunião...'
+          }
+        ],
+        buildMessage: (v) =>
+          `Olá, Fabio! Tudo bem?\n` +
+          `Meu nome é *${v.nome}* e sou de *${v.localizacao}*.\n\n` +
+          `Gostaria de agendar uma *Consultoria Inicial* online.\n` +
+          `Meu espaço é *${v.tipologia}* (tamanho aproximado: ${v.tamanho}) e atualmente ${v.momento}.\n\n` +
+          `O que gostaria de abordar na consultoria:\n"${v.objetivo}"\n\n` +
+          `Podemos alinhar os melhores horários?`
+      },
+      interiores: {
+        fields: [
+          { name: 'nome', label: 'Nome completo', type: 'text', placeholder: 'Seu nome completo' },
+          { name: 'localizacao', label: 'Localização', type: 'text', placeholder: 'Cidade / Estado' },
+          {
+            name: 'tipologia',
+            label: 'Qual a tipologia do seu ambiente?',
+            type: 'select',
+            placeholder: 'Selecione uma opção',
+            options: [
+              'Residencial — Sala / Estar / Jantar',
+              'Residencial — Cozinha / Área Gourmet',
+              'Residencial — Quarto / Suíte / Closet',
+              'Residencial — Banheiro / Lavabo',
+              'Residencial — Imóvel completo (Casa ou Apartamento)',
+              'Comercial — Loja / Showroom',
+              'Comercial — Clínica / Consultório',
+              'Comercial — Escritório / Corporativo',
+              'Comercial — Café / Restaurante / Outro'
+            ]
+          },
+          {
+            name: 'dimensoes',
+            label: 'Qual a largura e o comprimento do seu ambiente?',
+            type: 'text',
+            placeholder: 'Exemplo: 130x200cm ou 26m²'
+          },
+          {
+            name: 'escopo',
+            label: 'O que você pretende fazer?',
+            type: 'select',
+            placeholder: 'Selecione uma opção',
+            options: [
+              'Reforma completa (revestimentos, elétrica, iluminação e marcenaria)',
+              'Renovação sem quebra-quebra (marcenaria, pintura, iluminação e móveis)',
+              'Ambientação e decoração (mobiliário, cores, tecidos e objetos)',
+              'Imóvel novo / na planta (personalização e interiores)'
+            ]
+          },
+          {
+            name: 'investimento',
+            label: 'Quanto você pretende investir na reforma?',
+            type: 'select',
+            placeholder: 'Móveis, materiais e mão de obra.',
+            options: [
+              'Até R$ 30.000',
+              'De R$ 30.000 a R$ 70.000',
+              'De R$ 70.000 a R$ 150.000',
+              'De R$ 150.000 a R$ 300.000',
+              'Acima de R$ 300.000',
+              'Ainda estou definindo o orçamento'
+            ]
+          },
+          {
+            name: 'expectativa',
+            label: 'O que você espera do seu espaço?',
+            type: 'textarea',
+            placeholder: 'Ex.: mais funcionalidade, conforto, identidade visual para o negócio...'
+          }
+        ],
+        buildMessage: (v) =>
+          `Olá, Fabio! Tudo bem?\n` +
+          `Meu nome é *${v.nome}* e sou de *${v.localizacao}*.\n\n` +
+          `Gostaria de solicitar um agendamento para *Design de Interiores*.\n` +
+          `O ambiente é *${v.tipologia}*, com aproximadamente *${v.dimensoes}*, e pretendo fazer: ${v.escopo}.\n\n` +
+          `O que espero do meu espaço:\n"${v.expectativa}"\n\n` +
+          `Investimento estimado (móveis, materiais e mão de obra): *${v.investimento}*.\n\n` +
+          `Podemos conversar sobre os próximos passos?`
+      },
+      arquitetonico: {
+        fields: [
+          { name: 'nome', label: 'Nome completo', type: 'text', placeholder: 'Seu nome completo' },
+          { name: 'localizacao', label: 'Localização', type: 'text', placeholder: 'Cidade / Estado' },
+          {
+            name: 'tipologia',
+            label: 'Qual a tipologia do projeto?',
+            type: 'select',
+            placeholder: 'Selecione uma opção',
+            options: [
+              'Casa térrea ou sobrado (construção do zero)',
+              'Reforma estrutural / Ampliação residencial',
+              'Edificação comercial ou mista (loja, clínica, escritório, galpão)',
+              'Fachada e área externa / lazer'
+            ]
+          },
+          {
+            name: 'metragem',
+            label: 'Qual a metragem aproximada do terreno ou da obra?',
+            type: 'text',
+            placeholder: 'Exemplo: terreno 12x30m (360m²) ou reforma de 180m²'
+          },
+          {
+            name: 'estagio',
+            label: 'Em que estágio você está hoje?',
+            type: 'select',
+            placeholder: 'Selecione uma opção',
+            options: [
+              'já tenho o terreno ou imóvel e quero iniciar o projeto',
+              'ainda estou escolhendo o terreno ou imóvel',
+              'tenho um esboço ou ideia e preciso do projeto completo',
+              'preciso de projeto legal (aprovação na prefeitura) + executivo'
+            ]
+          },
+          {
+            name: 'investimento',
+            label: 'Qual a estimativa de investimento na obra?',
+            type: 'select',
+            placeholder: 'Estimativa aproximada para a obra.',
+            options: [
+              'Até R$ 150.000',
+              'De R$ 150.000 a R$ 350.000',
+              'De R$ 350.000 a R$ 700.000',
+              'Acima de R$ 700.000',
+              'Ainda estou avaliando custos'
+            ]
+          },
+          {
+            name: 'necessidades',
+            label: 'O que é indispensável nesse projeto para você?',
+            type: 'textarea',
+            placeholder: 'Ex.: número de quartos/salas, área gourmet, acessibilidade, fachada moderna...'
+          }
+        ],
+        buildMessage: (v) =>
+          `Olá, Fabio! Tudo bem?\n` +
+          `Meu nome é *${v.nome}* e sou de *${v.localizacao}*.\n\n` +
+          `Gostaria de solicitar um agendamento para *Projeto Arquitetônico*.\n` +
+          `Estou buscando *${v.tipologia}*, com área aproximada de *${v.metragem}*, e no momento ${v.estagio}.\n\n` +
+          `O que é indispensável no projeto:\n"${v.necessidades}"\n\n` +
+          `Estimativa de investimento na obra: *${v.investimento}*.\n\n` +
+          `Podemos alinhar um horário para conversar?`
+      }
+    };
+
+    let activeCategory = 'consultoria';
+
+    const createErrorNode = () => {
+      const err = document.createElement('span');
+      err.className = 'booking-error';
+      err.innerHTML =
+        '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>' +
+        '<span>Preencha este campo.</span>';
+      return err;
+    };
+
+    const renderFormFields = (category) => {
+      if (!bookingFields) return;
+      const config = BOOKING_FORMS[category] || BOOKING_FORMS.consultoria;
+      bookingFields.innerHTML = '';
+
+      config.fields.forEach((field) => {
+        const wrapper = document.createElement('div');
+        wrapper.className =
+          field.type === 'textarea' || field.fullWidth
+            ? 'booking-field booking-field--full'
+            : 'booking-field';
+
+        const fieldId = `booking-${category}-${field.name}`;
+        const label = document.createElement('label');
+        label.className = 'booking-label';
+        label.setAttribute('for', fieldId);
+        label.innerHTML = `${field.label} <span class="booking-required" aria-hidden="true">*</span>`;
+
+        let control;
+        if (field.type === 'select') {
+          control = document.createElement('select');
+          control.className = 'booking-select is-placeholder';
+          const defaultOpt = document.createElement('option');
+          defaultOpt.value = '';
+          defaultOpt.textContent = field.placeholder || 'Selecione uma opção';
+          defaultOpt.disabled = true;
+          defaultOpt.selected = true;
+          control.appendChild(defaultOpt);
+
+          field.options.forEach((optText) => {
+            const opt = document.createElement('option');
+            opt.value = optText;
+            opt.textContent = optText;
+            control.appendChild(opt);
+          });
+
+          control.addEventListener('change', () => {
+            control.classList.toggle('is-placeholder', !control.value);
+            if (control.value.trim()) wrapper.classList.remove('is-invalid');
+          });
+        } else if (field.type === 'textarea') {
+          control = document.createElement('textarea');
+          control.className = 'booking-textarea';
+          control.placeholder = field.placeholder || '';
+          control.addEventListener('input', () => {
+            if (control.value.trim()) wrapper.classList.remove('is-invalid');
+          });
+        } else {
+          control = document.createElement('input');
+          control.type = 'text';
+          control.className = 'booking-input';
+          control.placeholder = field.placeholder || '';
+          control.addEventListener('input', () => {
+            if (control.value.trim()) wrapper.classList.remove('is-invalid');
+          });
+        }
+
+        control.id = fieldId;
+        control.name = field.name;
+        control.required = true;
+
+        wrapper.appendChild(label);
+        wrapper.appendChild(control);
+        wrapper.appendChild(createErrorNode());
+        bookingFields.appendChild(wrapper);
+      });
+    };
 
     const closeModal = () => serviceModal.classList.remove('is-open');
 
     serviceTriggers.forEach((btn) => {
       btn.addEventListener('click', () => {
+        activeCategory = btn.getAttribute('data-service-category') || 'consultoria';
         const title = btn.getAttribute('data-service-title') || '';
-        const desc = btn.getAttribute('data-service-desc') || '';
         if (modalTitle) modalTitle.textContent = title;
-        if (modalDesc) modalDesc.textContent = desc;
-        if (modalWhatsapp) {
-          const msg = encodeURIComponent(`Olá! Gostaria de solicitar agendamento para: ${title}.`);
-          modalWhatsapp.href = `https://wa.me/5532998522375?text=Ol%C3%A1!%20Tudo%20bem%3F%20Obrigado%20por%20entrar%20em%20contato!%0A%0APara%20eu%20preparar%20um%20atendimento%20direcionado%20para%20voc%C3%AA%2C%20me%20conta%20rapidinho%3A%0A%0A1.%20O%20espa%C3%A7o%20%C3%A9%20residencial%20(casa%2Fapto)%20ou%20comercial%20(loja%2C%20cl%C3%ADnica%2C%20escrit%C3%B3rio)%3F%0A%0A2.%20Fica%20em%20Barbacena%20ou%20outra%20cidade%3F%0A%0A3.%20Qual%20%C3%A9%20a%20metragem%20aproximada%20e%20sua%20ideia%20principal%20(reforma%20completa%2C%20ambiente%20espec%C3%ADfico%20ou%20consultoria)%3F%0A%0AAssim%20que%20me%20responder%2C%20j%C3%A1%20alinhamos%20os%20pr%C3%B3ximos%20passos!`;
-        }
+        renderFormFields(activeCategory);
         serviceModal.classList.add('is-open');
+        const firstInput = bookingFields && bookingFields.querySelector('input, select, textarea');
+        if (firstInput) firstInput.focus();
       });
     });
+
+    if (bookingForm) {
+      bookingForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const config = BOOKING_FORMS[activeCategory] || BOOKING_FORMS.consultoria;
+        const values = {};
+        let firstInvalid = null;
+
+        config.fields.forEach((field) => {
+          const control = bookingForm.elements[field.name];
+          const wrapper = control ? control.closest('.booking-field') : null;
+          const val = control ? control.value.trim() : '';
+          values[field.name] = val;
+
+          if (!val) {
+            if (wrapper) wrapper.classList.add('is-invalid');
+            if (!firstInvalid && control) firstInvalid = control;
+          } else if (wrapper) {
+            wrapper.classList.remove('is-invalid');
+          }
+        });
+
+        if (firstInvalid) {
+          firstInvalid.focus();
+          return;
+        }
+
+        const message = config.buildMessage(values);
+        const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', 'whatsapp_click', {
+            event_category: 'engagement',
+            event_label: `agendamento_${activeCategory}`
+          });
+        }
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+        closeModal();
+      });
+    }
 
     serviceModal.addEventListener('click', (e) => {
       if (e.target === serviceModal || e.target.hasAttribute('data-modal-close')) {
