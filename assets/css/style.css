@@ -1100,7 +1100,8 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  flex-wrap: wrap;
+  gap: 12px 16px;
   padding-top: 32px;
   margin-top: clamp(36px, 4.5vw, 56px);
   border-top: 1px solid var(--border);
@@ -1115,6 +1116,82 @@ button {
 
 .project-pager a:hover {
   color: var(--accent);
+}
+
+.project-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: clamp(24px, 3vw, 40px);
+}
+
+.project-top-bar .breadcrumb {
+  margin-bottom: 0;
+}
+
+.project-top-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.project-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.25;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-spring),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.project-nav-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.project-nav-btn:active {
+  transform: translateY(0) scale(0.97);
+  transition-duration: var(--dur-tap);
+}
+
+.project-nav-btn--next {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: transparent;
+}
+
+.project-nav-btn--next:hover {
+  background: var(--accent);
+  color: #111111;
+  box-shadow: 0 8px 20px rgba(255, 122, 26, 0.22);
+}
+
+.project-nav-btn--compact {
+  padding: 8px 14px;
+  font-size: 13px;
+}
+
+.project-pager .project-nav-btn:hover {
+  color: var(--accent);
+}
+
+.project-pager .project-nav-btn--next:hover {
+  color: #111111;
 }
 
 /* ==========================================================================
@@ -2104,7 +2181,7 @@ body.is-modal-open {
   gap: 8px;
 }
 
-/* Hero Carousel Progress Indicator & Desktop Drag (index.html) */
+/* Hero Carousel Desktop Drag (index.html) */
 .carousel-viewport.is-draggable {
   cursor: grab;
 }
@@ -2112,38 +2189,6 @@ body.is-modal-open {
 .carousel-viewport.is-dragging {
   cursor: grabbing;
   user-select: none;
-}
-
-.carousel-progress-wrap {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  margin-top: 16px;
-}
-
-.carousel-progress-track {
-  width: 140px;
-  height: 3px;
-  background: var(--border);
-  border-radius: 999px;
-  overflow: hidden;
-}
-
-.carousel-progress-bar {
-  height: 100%;
-  width: 100%;
-  background: var(--accent);
-  transform-origin: left center;
-  transform: scaleX(0.15);
-  transition: transform 240ms var(--ease-out);
-}
-
-.carousel-counter {
-  font-size: 12.5px;
-  font-variant-numeric: tabular-nums;
-  color: var(--ink-muted);
-  min-width: 44px;
 }
 
 /* Back to Top Button */

@@ -243,52 +243,6 @@ document.addEventListener('DOMContentLoaded', () => {
     viewport.addEventListener('touchstart', stopAuto, { passive: true });
     viewport.addEventListener('touchend', startAuto, { passive: true });
 
-    // Carousel progress bar & counter
-    const carouselWrapper = viewport.closest('.carousel-wrapper');
-    let progressBar = null;
-    let counterEl = null;
-
-    if (carouselWrapper) {
-      const progressWrap = document.createElement('div');
-      progressWrap.className = 'carousel-progress-wrap';
-      progressWrap.setAttribute('aria-hidden', 'true');
-      progressWrap.innerHTML =
-        '<div class="carousel-progress-track"><div class="carousel-progress-bar"></div></div>' +
-        '<span class="carousel-counter"></span>';
-      carouselWrapper.appendChild(progressWrap);
-      progressBar = progressWrap.querySelector('.carousel-progress-bar');
-      counterEl = progressWrap.querySelector('.carousel-counter');
-    }
-
-    let scrollRaf = null;
-    const updateCarouselProgress = () => {
-      scrollRaf = null;
-      const slides = viewport.querySelectorAll('.carousel-slide');
-      const total = slides.length;
-      if (!total) return;
-      const maxScroll = Math.max(0, viewport.scrollWidth - viewport.clientWidth);
-      const ratio = maxScroll > 0 ? Math.max(0, Math.min(1, viewport.scrollLeft / maxScroll)) : 1;
-      const step = getStep();
-      const approxIdx = Math.min(total, Math.max(1, Math.round(viewport.scrollLeft / step) + 1));
-
-      if (progressBar) {
-        const scale = Math.max(0.12, 0.12 + ratio * 0.88);
-        progressBar.style.transform = `scaleX(${scale.toFixed(4)})`;
-      }
-      if (counterEl) {
-        counterEl.textContent = `${approxIdx} / ${total}`;
-      }
-    };
-
-    const scheduleCarouselProgress = () => {
-      if (scrollRaf) return;
-      scrollRaf = requestAnimationFrame(updateCarouselProgress);
-    };
-
-    viewport.addEventListener('scroll', scheduleCarouselProgress, { passive: true });
-    window.addEventListener('resize', scheduleCarouselProgress, { passive: true });
-    updateCarouselProgress();
-
     // Desktop mouse drag support
     viewport.classList.add('is-draggable');
     let isPointerDown = false;
@@ -583,6 +537,78 @@ document.addEventListener('DOMContentLoaded', () => {
         trapFocus(lightbox, e);
       }
     });
+  }
+
+  // 4b. Project Page Navigation Buttons (top bar + bottom pager)
+  const projectHero = document.querySelector('.project-detail-hero');
+  const projectPager = document.querySelector('.project-pager');
+
+  if (projectHero && projectPager) {
+    const pagerLinks = Array.from(projectPager.querySelectorAll('a'));
+    const portfolioLink = pagerLinks.find((a) => (a.getAttribute('href') || '').includes('portfolio.html'));
+    const navLinks = pagerLinks.filter((a) => a !== portfolioLink);
+    const prevLink = navLinks.find((a) => /anterior/i.test(a.textContent)) || null;
+    const nextLink = navLinks.find((a) => /pr[oó]ximo/i.test(a.textContent)) || null;
+
+    const arrowLeftSvg =
+      '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>';
+    const arrowRightSvg =
+      '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
+    const gridSvg =
+      '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>';
+
+    const cleanPagerText = (text) => text.replace(/^[<\s]+|[>\s]+$/g, '').trim();
+
+    if (prevLink) {
+      const label = cleanPagerText(prevLink.textContent);
+      prevLink.className = 'project-nav-btn';
+      prevLink.innerHTML = `${arrowLeftSvg}<span></span>`;
+      prevLink.querySelector('span').textContent = label;
+    }
+
+    if (portfolioLink) {
+      portfolioLink.className = 'project-nav-btn';
+      portfolioLink.innerHTML = `${gridSvg}<span>Galeria do portfólio</span>`;
+    }
+
+    if (nextLink) {
+      const label = cleanPagerText(nextLink.textContent);
+      nextLink.className = 'project-nav-btn project-nav-btn--next';
+      nextLink.innerHTML = `<span></span>${arrowRightSvg}`;
+      nextLink.querySelector('span').textContent = label;
+    }
+
+    const breadcrumb = document.querySelector('.breadcrumb');
+    if (breadcrumb && (portfolioLink || nextLink) && !breadcrumb.closest('.project-top-bar')) {
+      const topBar = document.createElement('div');
+      topBar.className = 'project-top-bar';
+      breadcrumb.parentNode.insertBefore(topBar, breadcrumb);
+      topBar.appendChild(breadcrumb);
+
+      const topActions = document.createElement('div');
+      topActions.className = 'project-top-actions';
+
+      if (portfolioLink) {
+        const backBtn = document.createElement('a');
+        backBtn.href = portfolioLink.getAttribute('href');
+        backBtn.className = 'project-nav-btn project-nav-btn--compact';
+        backBtn.innerHTML = `${gridSvg}<span>Galeria do portfólio</span>`;
+        topActions.appendChild(backBtn);
+      }
+
+      if (nextLink) {
+        const nextLabel = cleanPagerText(nextLink.textContent);
+        const topNextBtn = document.createElement('a');
+        topNextBtn.href = nextLink.getAttribute('href');
+        topNextBtn.className = 'project-nav-btn project-nav-btn--next project-nav-btn--compact';
+        topNextBtn.title = nextLabel;
+        topNextBtn.innerHTML = `<span></span>${arrowRightSvg}`;
+        topNextBtn.querySelector('span').textContent = nextLabel;
+        topActions.appendChild(topNextBtn);
+      }
+
+      topBar.appendChild(topActions);
+    }
   }
 
   // 5. Service Booking Modal (Agendamento Online)

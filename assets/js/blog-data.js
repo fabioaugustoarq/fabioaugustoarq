@@ -1,7 +1,7 @@
 window.BLOG_POSTS = [
   {
     "slug": "quanto-custa-construir-casa-2027",
-    "category": "Construção",
+    "category": "Obra e Reforma",
     "date": "Dezembro 2026",
     "readTime": "6 min de leitura",
     "image": "./assets/img/10-casa-d-m/02-fachada-garagem.jpg",
@@ -129,7 +129,7 @@ window.BLOG_POSTS = [
   },
   {
     "slug": "erros-construir-reformar-sem-arquiteto",
-    "category": "Reforma e Obra",
+    "category": "Obra e Reforma",
     "date": "Dezembro 2026",
     "readTime": "5 min de leitura",
     "image": "./assets/img/blog/post-2.jpg",
@@ -182,7 +182,7 @@ window.BLOG_POSTS = [
   },
   {
     "slug": "quanto-custa-contratar-arquiteto-2026",
-    "category": "Orçamento e Planejamento",
+    "category": "Processo de Projeto",
     "date": "Dezembro 2026",
     "readTime": "6 min de leitura",
     "image": "./assets/img/blog/post-1.jpg",

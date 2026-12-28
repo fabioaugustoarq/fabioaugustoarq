@@ -275,51 +275,6 @@
       transition-duration: var(--dur-tap);
     }
 
-    .quick-copy-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 12px;
-      animation: oui-item-in 340ms var(--ease-spring-smooth) both;
-      animation-delay: 265ms;
-    }
-
-    .copy-pill {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 9px 12px;
-      border-radius: 999px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-spring);
-    }
-
-    .copy-pill:hover,
-    .copy-pill:focus-visible {
-      border-color: var(--accent);
-      color: var(--text);
-      background: var(--surface-hover);
-      transform: translateY(-1px);
-      outline: none;
-    }
-
-    .copy-pill:active {
-      transform: scale(0.96);
-      transition-duration: var(--dur-tap);
-    }
-
-    .copy-pill.is-copied {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
     .action-left {
       display: flex;
       align-items: center;
@@ -452,38 +407,9 @@
         padding-left: 18px;
         padding-right: 18px;
       }
-      .services-grid,
-      .quick-copy-row {
+      .services-grid {
         grid-template-columns: 1fr;
       }
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 22px;
-      left: 50%;
-      transform: translateX(-50%) translateY(16px) scale(0.94);
-      z-index: 100;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 16px;
-      border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid rgba(255, 122, 26, 0.5);
-      color: var(--text);
-      font-size: 13px;
-      font-weight: 600;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
-      opacity: 0;
-      pointer-events: none;
-      max-width: calc(100vw - 32px);
-      transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur-base) var(--ease-spring);
-    }
-
-    .toast.is-visible {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0) scale(1);
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -590,17 +516,6 @@
           <span class="arrow" aria-hidden="true">→</span>
         </a>
       </div>
-
-      <div class="quick-copy-row" aria-label="Copiar contato rápido">
-        <button type="button" class="copy-pill" data-copy="(32) 99852-2375" data-copy-msg="WhatsApp copiado!">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-          <span>Copiar WhatsApp</span>
-        </button>
-        <button type="button" class="copy-pill" data-copy="fabioaugusto.arq@gmail.com" data-copy-msg="E-mail copiado!">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-          <span>Copiar e-mail</span>
-        </button>
-      </div>
     </section>
 
     <section class="section" aria-label="Serviços principais">
@@ -641,71 +556,5 @@
       <strong>Fabio Augusto Arq+Int · @fabioaugusto.arq</strong>
     </footer>
   </main>
-
-  <div class="toast" id="meuslinks-toast" role="status" aria-live="polite"></div>
-
-  <script>
-    (function () {
-      var toast = document.getElementById('meuslinks-toast');
-      var toastTimer = null;
-      var checkSvg = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FF7A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
-
-      function showToast(msg) {
-        if (!toast) return;
-        toast.innerHTML = checkSvg + '<span></span>';
-        toast.querySelector('span').textContent = msg;
-        void toast.offsetWidth;
-        toast.classList.add('is-visible');
-        if (toastTimer) clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () {
-          toast.classList.remove('is-visible');
-        }, 2200);
-      }
-
-      function copyText(text) {
-        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-          return navigator.clipboard.writeText(text).catch(function () { return fallbackCopy(text); });
-        }
-        return fallbackCopy(text);
-      }
-
-      function fallbackCopy(text) {
-        return new Promise(function (resolve, reject) {
-          var ta = document.createElement('textarea');
-          ta.value = text;
-          ta.setAttribute('readonly', '');
-          ta.style.position = 'fixed';
-          ta.style.left = '-9999px';
-          document.body.appendChild(ta);
-          ta.select();
-          try {
-            var ok = document.execCommand('copy');
-            document.body.removeChild(ta);
-            if (ok) resolve();
-            else reject(new Error('copy_failed'));
-          } catch (err) {
-            document.body.removeChild(ta);
-            reject(err);
-          }
-        });
-      }
-
-      document.querySelectorAll('[data-copy]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var value = btn.getAttribute('data-copy');
-          var msg = btn.getAttribute('data-copy-msg') || 'Copiado!';
-          copyText(value)
-            .then(function () {
-              btn.classList.add('is-copied');
-              showToast(msg);
-              setTimeout(function () { btn.classList.remove('is-copied'); }, 1500);
-            })
-            .catch(function () {
-              showToast('Não foi possível copiar.');
-            });
-        });
-      });
-    })();
-  </script>
 </body>
 </html>
