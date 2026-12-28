@@ -557,29 +557,34 @@ document.addEventListener('DOMContentLoaded', () => {
     const gridSvg =
       '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>';
 
-    const cleanPagerText = (text) => text.replace(/^[<\s]+|[>\s]+$/g, '').trim();
+    const cleanProjectName = (text) =>
+      text
+        .replace(/^[<\s]+|[>\s]+$/g, '')
+        .replace(/^(anterior|pr[oó]ximo)\s*:\s*/i, '')
+        .trim();
 
     if (prevLink) {
-      const label = cleanPagerText(prevLink.textContent);
+      const name = cleanProjectName(prevLink.textContent);
       prevLink.className = 'project-nav-btn';
+      prevLink.setAttribute('aria-label', `Projeto anterior: ${name}`);
       prevLink.innerHTML = `${arrowLeftSvg}<span></span>`;
-      prevLink.querySelector('span').textContent = label;
+      prevLink.querySelector('span').textContent = name;
     }
 
     if (portfolioLink) {
-      portfolioLink.className = 'project-nav-btn';
-      portfolioLink.innerHTML = `${gridSvg}<span>Galeria do portfólio</span>`;
+      portfolioLink.remove();
     }
 
     if (nextLink) {
-      const label = cleanPagerText(nextLink.textContent);
+      const name = cleanProjectName(nextLink.textContent);
       nextLink.className = 'project-nav-btn project-nav-btn--next';
+      nextLink.setAttribute('aria-label', `Próximo projeto: ${name}`);
       nextLink.innerHTML = `<span></span>${arrowRightSvg}`;
-      nextLink.querySelector('span').textContent = label;
+      nextLink.querySelector('span').textContent = name;
     }
 
     const breadcrumb = document.querySelector('.breadcrumb');
-    if (breadcrumb && (portfolioLink || nextLink) && !breadcrumb.closest('.project-top-bar')) {
+    if (breadcrumb && nextLink && !breadcrumb.closest('.project-top-bar')) {
       const topBar = document.createElement('div');
       topBar.className = 'project-top-bar';
       breadcrumb.parentNode.insertBefore(topBar, breadcrumb);
@@ -588,24 +593,15 @@ document.addEventListener('DOMContentLoaded', () => {
       const topActions = document.createElement('div');
       topActions.className = 'project-top-actions';
 
-      if (portfolioLink) {
-        const backBtn = document.createElement('a');
-        backBtn.href = portfolioLink.getAttribute('href');
-        backBtn.className = 'project-nav-btn project-nav-btn--compact';
-        backBtn.innerHTML = `${gridSvg}<span>Galeria do portfólio</span>`;
-        topActions.appendChild(backBtn);
-      }
-
-      if (nextLink) {
-        const nextLabel = cleanPagerText(nextLink.textContent);
-        const topNextBtn = document.createElement('a');
-        topNextBtn.href = nextLink.getAttribute('href');
-        topNextBtn.className = 'project-nav-btn project-nav-btn--next project-nav-btn--compact';
-        topNextBtn.title = nextLabel;
-        topNextBtn.innerHTML = `<span></span>${arrowRightSvg}`;
-        topNextBtn.querySelector('span').textContent = nextLabel;
-        topActions.appendChild(topNextBtn);
-      }
+      const nextName = cleanProjectName(nextLink.textContent);
+      const topNextBtn = document.createElement('a');
+      topNextBtn.href = nextLink.getAttribute('href');
+      topNextBtn.className = 'project-nav-btn project-nav-btn--next project-nav-btn--compact';
+      topNextBtn.setAttribute('aria-label', `Próximo projeto: ${nextName}`);
+      topNextBtn.title = `Próximo projeto: ${nextName}`;
+      topNextBtn.innerHTML = `<span></span>${arrowRightSvg}`;
+      topNextBtn.querySelector('span').textContent = nextName;
+      topActions.appendChild(topNextBtn);
 
       topBar.appendChild(topActions);
     }
