@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./assets/css/style.css?v=9">
+  <link rel="stylesheet" href="./assets/css/style.css?v=10">
   <link rel="icon" href="./favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
@@ -87,6 +87,8 @@
         <p class="page-lead">Conteúdos práticos sobre arquitetura, reformas sem imprevistos, planejamento de orçamento e projetos residenciais e comerciais em Barbacena e região.</p>
       </div>
 
+      <div class="portfolio-tabs blog-tabs" role="tablist" aria-label="Categorias do blog" id="blog-tabs"></div>
+
       <div class="blog-grid" id="blog-grid"></div>
     </div>
   </main>
@@ -129,32 +131,83 @@
   </footer>
 
   <script src="./assets/js/blog-data.js"></script>
-  <script src="./assets/js/main.js?v=8"></script>
+  <script src="./assets/js/main.js?v=10"></script>
   <script>
     (function () {
+      const tabsWrap = document.getElementById('blog-tabs');
       const grid = document.getElementById('blog-grid');
       const posts = window.BLOG_POSTS || [];
-      posts.forEach((post) => {
-        const card = document.createElement('a');
-        card.href = `./artigo.html?slug=${encodeURIComponent(post.slug)}`;
-        card.className = 'blog-card';
-        card.innerHTML = `
-          ${post.image ? `<div class="blog-card-img"><img src="${post.image}" alt="${post.title}" loading="lazy" style="object-position: ${post.imagePosition || 'center'};"></div>` : ''}
-          <div class="blog-card-body">
-            <div class="blog-card-meta">
-              <span class="blog-card-cat">${post.category}</span>
-              <span>${post.readTime}</span>
-            </div>
-            <h2 class="blog-card-title">${post.title}</h2>
-            <p class="blog-card-excerpt">${post.excerpt}</p>
-            <span class="blog-card-link">Ler artigo completo</span>
-          </div>
-        `;
-        grid.appendChild(card);
-      });
+      const categories = ['Todos', ...Array.from(new Set(posts.map((p) => p.category).filter(Boolean)))];
 
-      if (typeof window.ouiStaggerItems === 'function') {
-        window.ouiStaggerItems(grid.querySelectorAll('.blog-card'), 50, 250);
+      function render(selectedCat) {
+        const filtered = selectedCat === 'Todos' ? posts : posts.filter((p) => p.category === selectedCat);
+        grid.innerHTML = '';
+
+        if (!filtered.length) {
+          grid.innerHTML = '<div class="portfolio-empty">Nenhum artigo nesta categoria ainda.</div>';
+          return;
+        }
+
+        filtered.forEach((post) => {
+          const card = document.createElement('a');
+          card.href = `./artigo.html?slug=${encodeURIComponent(post.slug)}`;
+          card.className = 'blog-card';
+          card.innerHTML = `
+            ${post.image ? `<div class="blog-card-img"><img src="${post.image}" alt="${post.title}" loading="lazy" style="object-position: ${post.imagePosition || 'center'};"></div>` : ''}
+            <div class="blog-card-body">
+              <div class="blog-card-meta">
+                <span class="blog-card-cat">${post.category}</span>
+                <span>${post.readTime}</span>
+              </div>
+              <h2 class="blog-card-title">${post.title}</h2>
+              <p class="blog-card-excerpt">${post.excerpt}</p>
+              <span class="blog-card-link">Ler artigo completo</span>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+
+        if (typeof window.ouiStaggerItems === 'function') {
+          window.ouiStaggerItems(grid.querySelectorAll('.blog-card'), 50, 250);
+        }
+      }
+
+      if (tabsWrap) {
+        tabsWrap.innerHTML = '';
+        categories.forEach((cat, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = idx === 0 ? 'portfolio-tab is-active' : 'portfolio-tab';
+          btn.setAttribute('role', 'tab');
+          btn.setAttribute('aria-selected', idx === 0 ? 'true' : 'false');
+          btn.setAttribute('data-blog-cat', cat);
+          btn.textContent = cat;
+          btn.addEventListener('click', () => {
+            tabsWrap.querySelectorAll('.portfolio-tab').forEach((t) => {
+              const isCurrent = t === btn;
+              t.classList.toggle('is-active', isCurrent);
+              t.setAttribute('aria-selected', isCurrent ? 'true' : 'false');
+            });
+            render(cat);
+          });
+          tabsWrap.appendChild(btn);
+        });
+
+        const params = new URLSearchParams(window.location.search);
+        const initialCat = params.get('categoria');
+        const matching = initialCat
+          ? Array.from(tabsWrap.querySelectorAll('.portfolio-tab')).find(
+              (t) => t.getAttribute('data-blog-cat').toLowerCase() === initialCat.toLowerCase()
+            )
+          : null;
+
+        if (matching) {
+          matching.click();
+        } else {
+          render('Todos');
+        }
+      } else {
+        render('Todos');
       }
     })();
   </script>

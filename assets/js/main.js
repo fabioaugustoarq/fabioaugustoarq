@@ -55,6 +55,58 @@ document.addEventListener('DOMContentLoaded', () => {
 
     return positionIndicator;
   };
+  window.ouiInitSlidingTabs = initSlidingTabs;
+
+  // Reusable Toast Notification + Clipboard helper
+  let toastEl = null;
+  let toastTimer = null;
+  const CHECK_ICON_SVG =
+    '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+
+  window.ouiShowToast = (message) => {
+    if (!toastEl) {
+      toastEl = document.createElement('div');
+      toastEl.className = 'oui-toast';
+      toastEl.setAttribute('role', 'status');
+      toastEl.setAttribute('aria-live', 'polite');
+      document.body.appendChild(toastEl);
+    }
+    toastEl.innerHTML = `${CHECK_ICON_SVG}<span></span>`;
+    toastEl.querySelector('span').textContent = message;
+    void toastEl.offsetWidth;
+    toastEl.classList.add('is-visible');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toastEl.classList.remove('is-visible');
+    }, 2400);
+  };
+
+  const copyToClipboard = (text) => {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+    }
+    return fallbackCopy(text);
+  };
+
+  const fallbackCopy = (text) =>
+    new Promise((resolve, reject) => {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (ok) resolve();
+        else reject(new Error('copy_failed'));
+      } catch (err) {
+        document.body.removeChild(ta);
+        reject(err);
+      }
+    });
 
   const FOCUSABLE_SELECTOR =
     'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -191,6 +243,103 @@ document.addEventListener('DOMContentLoaded', () => {
     viewport.addEventListener('touchstart', stopAuto, { passive: true });
     viewport.addEventListener('touchend', startAuto, { passive: true });
 
+    // Carousel progress bar & counter
+    const carouselWrapper = viewport.closest('.carousel-wrapper');
+    let progressBar = null;
+    let counterEl = null;
+
+    if (carouselWrapper) {
+      const progressWrap = document.createElement('div');
+      progressWrap.className = 'carousel-progress-wrap';
+      progressWrap.setAttribute('aria-hidden', 'true');
+      progressWrap.innerHTML =
+        '<div class="carousel-progress-track"><div class="carousel-progress-bar"></div></div>' +
+        '<span class="carousel-counter"></span>';
+      carouselWrapper.appendChild(progressWrap);
+      progressBar = progressWrap.querySelector('.carousel-progress-bar');
+      counterEl = progressWrap.querySelector('.carousel-counter');
+    }
+
+    let scrollRaf = null;
+    const updateCarouselProgress = () => {
+      scrollRaf = null;
+      const slides = viewport.querySelectorAll('.carousel-slide');
+      const total = slides.length;
+      if (!total) return;
+      const maxScroll = Math.max(0, viewport.scrollWidth - viewport.clientWidth);
+      const ratio = maxScroll > 0 ? Math.max(0, Math.min(1, viewport.scrollLeft / maxScroll)) : 1;
+      const step = getStep();
+      const approxIdx = Math.min(total, Math.max(1, Math.round(viewport.scrollLeft / step) + 1));
+
+      if (progressBar) {
+        const scale = Math.max(0.12, 0.12 + ratio * 0.88);
+        progressBar.style.transform = `scaleX(${scale.toFixed(4)})`;
+      }
+      if (counterEl) {
+        counterEl.textContent = `${approxIdx} / ${total}`;
+      }
+    };
+
+    const scheduleCarouselProgress = () => {
+      if (scrollRaf) return;
+      scrollRaf = requestAnimationFrame(updateCarouselProgress);
+    };
+
+    viewport.addEventListener('scroll', scheduleCarouselProgress, { passive: true });
+    window.addEventListener('resize', scheduleCarouselProgress, { passive: true });
+    updateCarouselProgress();
+
+    // Desktop mouse drag support
+    viewport.classList.add('is-draggable');
+    let isPointerDown = false;
+    let startX = 0;
+    let startScroll = 0;
+    let hasDragged = false;
+
+    viewport.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      isPointerDown = true;
+      hasDragged = false;
+      startX = e.clientX;
+      startScroll = viewport.scrollLeft;
+      stopAuto();
+      if (animFrame) {
+        cancelAnimationFrame(animFrame);
+        animFrame = null;
+      }
+      viewport.classList.add('is-dragging');
+    });
+
+    viewport.addEventListener('pointermove', (e) => {
+      if (!isPointerDown) return;
+      const dx = e.clientX - startX;
+      if (Math.abs(dx) > 6) hasDragged = true;
+      viewport.scrollLeft = startScroll - dx;
+    });
+
+    const endPointerDrag = () => {
+      if (!isPointerDown) return;
+      isPointerDown = false;
+      viewport.classList.remove('is-dragging');
+      startAuto();
+    };
+
+    viewport.addEventListener('pointerup', endPointerDrag);
+    viewport.addEventListener('pointercancel', endPointerDrag);
+    viewport.addEventListener('pointerleave', endPointerDrag);
+
+    viewport.addEventListener(
+      'click',
+      (e) => {
+        if (hasDragged) {
+          e.preventDefault();
+          e.stopPropagation();
+          hasDragged = false;
+        }
+      },
+      true
+    );
+
     startAuto();
   }
 
@@ -216,7 +365,8 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   const updateFaqTabIndicator = initSlidingTabs(document.querySelector('.faq-tabs'));
-  initSlidingTabs(document.querySelector('.portfolio-tabs'));
+  initSlidingTabs(document.querySelector('.portfolio-tabs:not(.blog-tabs)'));
+  initSlidingTabs(document.querySelector('.blog-tabs'));
 
   faqTabs.forEach((tab) => {
     tab.addEventListener('click', () => {
@@ -271,22 +421,87 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 4. Image Lightbox (Project Detail Pages — Ref: 1316930259)
+  // 4. Interactive Gallery Lightbox (Project Detail Pages — Ref: 1316930259)
   const lightbox = document.querySelector('[data-lightbox]');
   const lightboxImg = document.querySelector('[data-lightbox-img]');
 
   if (lightbox && lightboxImg) {
     let lastLightboxFocus = null;
     let clearSrcTimer = null;
+    let switchTimer = null;
+    let galleryItems = [];
+    let currentIndex = 0;
+
+    // Inject navigation arrows & footer counter/caption
+    const prevLbBtn = document.createElement('button');
+    prevLbBtn.type = 'button';
+    prevLbBtn.className = 'lightbox-nav prev';
+    prevLbBtn.setAttribute('aria-label', 'Imagem anterior');
+    prevLbBtn.innerHTML =
+      '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>';
+
+    const nextLbBtn = document.createElement('button');
+    nextLbBtn.type = 'button';
+    nextLbBtn.className = 'lightbox-nav next';
+    nextLbBtn.setAttribute('aria-label', 'Próxima imagem');
+    nextLbBtn.innerHTML =
+      '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>';
+
+    const lbFooter = document.createElement('div');
+    lbFooter.className = 'lightbox-footer';
+    lbFooter.innerHTML =
+      '<span class="lightbox-counter" aria-live="polite"></span><span class="lightbox-caption"></span>';
+
+    lightbox.appendChild(prevLbBtn);
+    lightbox.appendChild(nextLbBtn);
+    lightbox.appendChild(lbFooter);
+
+    const lbCounter = lbFooter.querySelector('.lightbox-counter');
+    const lbCaption = lbFooter.querySelector('.lightbox-caption');
+
+    const updateLbMeta = (item) => {
+      const hasMultiple = galleryItems.length > 1;
+      prevLbBtn.hidden = !hasMultiple;
+      nextLbBtn.hidden = !hasMultiple;
+      lbCounter.textContent = `${currentIndex + 1} / ${galleryItems.length}`;
+      lbCaption.textContent = item ? item.alt : '';
+    };
+
+    const showLbIndex = (idx, animate = true) => {
+      if (!galleryItems.length) return;
+      currentIndex = (idx + galleryItems.length) % galleryItems.length;
+      const item = galleryItems[currentIndex];
+      updateLbMeta(item);
+
+      if (switchTimer) {
+        clearTimeout(switchTimer);
+        switchTimer = null;
+      }
+
+      if (animate && !prefersReducedMotion()) {
+        lightboxImg.classList.add('is-switching');
+        switchTimer = setTimeout(() => {
+          lightboxImg.src = item.src;
+          lightboxImg.alt = item.alt;
+          requestAnimationFrame(() => lightboxImg.classList.remove('is-switching'));
+        }, 120);
+      } else {
+        lightboxImg.classList.remove('is-switching');
+        lightboxImg.src = item.src;
+        lightboxImg.alt = item.alt;
+      }
+    };
 
     const closeLightbox = () => {
       if (!lightbox.classList.contains('is-open')) return;
       lightbox.classList.remove('is-open');
       document.body.classList.remove('is-modal-open');
+      if (switchTimer) clearTimeout(switchTimer);
       if (clearSrcTimer) clearTimeout(clearSrcTimer);
       clearSrcTimer = setTimeout(() => {
         if (!lightbox.classList.contains('is-open')) {
           lightboxImg.src = '';
+          lightboxImg.classList.remove('is-switching');
         }
       }, prefersReducedMotion() ? 0 : 260);
       if (lastLightboxFocus && lastLightboxFocus.isConnected) {
@@ -295,6 +510,38 @@ document.addEventListener('DOMContentLoaded', () => {
       lastLightboxFocus = null;
     };
 
+    prevLbBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      showLbIndex(currentIndex - 1, true);
+    });
+
+    nextLbBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      showLbIndex(currentIndex + 1, true);
+    });
+
+    // Touch swipe navigation inside lightbox
+    let touchStartX = 0;
+    lightbox.addEventListener(
+      'touchstart',
+      (e) => {
+        if (!lightbox.classList.contains('is-open') || !e.changedTouches.length) return;
+        touchStartX = e.changedTouches[0].clientX;
+      },
+      { passive: true }
+    );
+    lightbox.addEventListener(
+      'touchend',
+      (e) => {
+        if (!lightbox.classList.contains('is-open') || galleryItems.length <= 1 || !e.changedTouches.length) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) >= 45) {
+          showLbIndex(dx < 0 ? currentIndex + 1 : currentIndex - 1, true);
+        }
+      },
+      { passive: true }
+    );
+
     document.addEventListener('click', (e) => {
       const trigger = e.target.closest('[data-lightbox-src]');
       if (!trigger) return;
@@ -302,9 +549,14 @@ document.addEventListener('DOMContentLoaded', () => {
         clearTimeout(clearSrcTimer);
         clearSrcTimer = null;
       }
+      const allTriggers = Array.from(document.querySelectorAll('[data-lightbox-src]'));
+      galleryItems = allTriggers.map((el) => ({
+        src: el.getAttribute('data-lightbox-src') || '',
+        alt: el.getAttribute('data-lightbox-alt') || 'Imagem do projeto'
+      }));
+      const clickedIdx = Math.max(0, allTriggers.indexOf(trigger));
       lastLightboxFocus = document.activeElement;
-      lightboxImg.src = trigger.getAttribute('data-lightbox-src');
-      lightboxImg.alt = trigger.getAttribute('data-lightbox-alt') || 'Imagem do projeto';
+      showLbIndex(clickedIdx, false);
       lightbox.classList.add('is-open');
       document.body.classList.add('is-modal-open');
       const closeBtn = lightbox.querySelector('[data-lightbox-close]');
@@ -321,6 +573,12 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!lightbox.classList.contains('is-open')) return;
       if (e.key === 'Escape') {
         closeLightbox();
+      } else if (e.key === 'ArrowLeft' && galleryItems.length > 1) {
+        e.preventDefault();
+        showLbIndex(currentIndex - 1, true);
+      } else if (e.key === 'ArrowRight' && galleryItems.length > 1) {
+        e.preventDefault();
+        showLbIndex(currentIndex + 1, true);
       } else {
         trapFocus(lightbox, e);
       }
@@ -602,6 +860,64 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     let lastModalFocus = null;
+    const progressFill = serviceModal.querySelector('[data-booking-progress-fill]');
+    const progressLabel = serviceModal.querySelector('[data-booking-progress-label]');
+    const copyBriefingBtn = serviceModal.querySelector('[data-booking-copy]');
+    const submitBtn = bookingForm ? bookingForm.querySelector('button[type="submit"]') : null;
+    const defaultSubmitText = submitBtn ? submitBtn.textContent : 'Enviar pelo WhatsApp';
+    let submitResetTimer = null;
+
+    const updateBookingProgress = () => {
+      if (!bookingForm) return;
+      const config = BOOKING_FORMS[activeCategory] || BOOKING_FORMS.consultoria;
+      const total = config.fields.length;
+      let filled = 0;
+      config.fields.forEach((field) => {
+        const control = bookingForm.elements[field.name];
+        if (control && control.value.trim()) filled += 1;
+      });
+      if (progressFill) {
+        const ratio = total > 0 ? filled / total : 0;
+        progressFill.style.transform = `scaleX(${ratio.toFixed(4)})`;
+      }
+      if (progressLabel) {
+        progressLabel.textContent = `${filled} de ${total} preenchidos`;
+      }
+    };
+
+    const validateAndCollect = () => {
+      const config = BOOKING_FORMS[activeCategory] || BOOKING_FORMS.consultoria;
+      const values = {};
+      let firstInvalid = null;
+
+      config.fields.forEach((field) => {
+        const control = bookingForm.elements[field.name];
+        const wrapper = control ? control.closest('.booking-field') : null;
+        const val = control ? control.value.trim() : '';
+        values[field.name] = val;
+
+        if (!val) {
+          if (wrapper) {
+            wrapper.classList.add('is-invalid');
+            if (!prefersReducedMotion()) {
+              wrapper.classList.remove('is-shaking');
+              void wrapper.offsetWidth;
+              wrapper.classList.add('is-shaking');
+              setTimeout(() => wrapper.classList.remove('is-shaking'), 300);
+            }
+          }
+          if (!firstInvalid && control) firstInvalid = control;
+        } else if (wrapper) {
+          wrapper.classList.remove('is-invalid');
+        }
+      });
+
+      if (firstInvalid) {
+        firstInvalid.focus();
+        return null;
+      }
+      return { config, values };
+    };
 
     const closeModal = () => {
       if (!serviceModal.classList.contains('is-open')) return;
@@ -618,7 +934,17 @@ document.addEventListener('DOMContentLoaded', () => {
         activeCategory = btn.getAttribute('data-service-category') || 'consultoria';
         const title = btn.getAttribute('data-service-title') || '';
         if (modalTitle) modalTitle.textContent = title;
+        if (submitResetTimer) {
+          clearTimeout(submitResetTimer);
+          submitResetTimer = null;
+        }
+        if (submitBtn) {
+          submitBtn.classList.remove('is-success');
+          submitBtn.textContent = defaultSubmitText;
+          submitBtn.disabled = false;
+        }
         renderFormFields(activeCategory);
+        updateBookingProgress();
         lastModalFocus = btn;
         serviceModal.classList.add('is-open');
         document.body.classList.add('is-modal-open');
@@ -630,40 +956,15 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     if (bookingForm) {
+      bookingForm.addEventListener('input', updateBookingProgress);
+      bookingForm.addEventListener('change', updateBookingProgress);
+
       bookingForm.addEventListener('submit', (e) => {
         e.preventDefault();
-        const config = BOOKING_FORMS[activeCategory] || BOOKING_FORMS.consultoria;
-        const values = {};
-        let firstInvalid = null;
+        const result = validateAndCollect();
+        if (!result) return;
 
-        config.fields.forEach((field) => {
-          const control = bookingForm.elements[field.name];
-          const wrapper = control ? control.closest('.booking-field') : null;
-          const val = control ? control.value.trim() : '';
-          values[field.name] = val;
-
-          if (!val) {
-            if (wrapper) {
-              wrapper.classList.add('is-invalid');
-              if (!prefersReducedMotion()) {
-                wrapper.classList.remove('is-shaking');
-                void wrapper.offsetWidth;
-                wrapper.classList.add('is-shaking');
-                setTimeout(() => wrapper.classList.remove('is-shaking'), 300);
-              }
-            }
-            if (!firstInvalid && control) firstInvalid = control;
-          } else if (wrapper) {
-            wrapper.classList.remove('is-invalid');
-          }
-        });
-
-        if (firstInvalid) {
-          firstInvalid.focus();
-          return;
-        }
-
-        const message = config.buildMessage(values);
+        const message = result.config.buildMessage(result.values);
         const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
         if (typeof window.gtag === 'function') {
           window.gtag('event', 'whatsapp_click', {
@@ -672,7 +973,27 @@ document.addEventListener('DOMContentLoaded', () => {
           });
         }
         window.open(waUrl, '_blank', 'noopener,noreferrer');
-        closeModal();
+
+        if (submitBtn) {
+          submitBtn.classList.add('is-success');
+          submitBtn.disabled = true;
+          submitBtn.innerHTML = `${CHECK_ICON_SVG}<span>Abrindo WhatsApp...</span>`;
+        }
+        window.ouiShowToast('Abrindo WhatsApp com seu briefing!');
+        submitResetTimer = setTimeout(() => {
+          closeModal();
+        }, prefersReducedMotion() ? 0 : 420);
+      });
+    }
+
+    if (copyBriefingBtn && bookingForm) {
+      copyBriefingBtn.addEventListener('click', () => {
+        const result = validateAndCollect();
+        if (!result) return;
+        const message = result.config.buildMessage(result.values);
+        copyToClipboard(message)
+          .then(() => window.ouiShowToast('Resumo copiado! Cole no WhatsApp.'))
+          .catch(() => window.ouiShowToast('Não foi possível copiar automaticamente.'));
       });
     }
 
@@ -691,6 +1012,82 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }
+
+  // 5c. Article Reading Progress Bar & Share Link Button (artigo.html)
+  const articleShell = document.querySelector('.article-shell');
+  if (articleShell) {
+    const progressWrap = document.createElement('div');
+    progressWrap.className = 'reading-progress';
+    progressWrap.setAttribute('aria-hidden', 'true');
+    const progressBar = document.createElement('div');
+    progressBar.className = 'reading-progress-bar';
+    progressWrap.appendChild(progressBar);
+    document.body.appendChild(progressWrap);
+
+    let readRaf = null;
+    const updateReadingProgress = () => {
+      readRaf = null;
+      const rect = articleShell.getBoundingClientRect();
+      const total = Math.max(1, articleShell.offsetHeight - window.innerHeight * 0.6);
+      const passed = -rect.top;
+      const progress = Math.max(0, Math.min(1, passed / total));
+      progressBar.style.transform = `scaleX(${progress.toFixed(4)})`;
+    };
+    const scheduleReadingProgress = () => {
+      if (readRaf) return;
+      readRaf = requestAnimationFrame(updateReadingProgress);
+    };
+    window.addEventListener('scroll', scheduleReadingProgress, { passive: true });
+    window.addEventListener('resize', scheduleReadingProgress, { passive: true });
+    updateReadingProgress();
+  }
+
+  const shareArticleBtn = document.querySelector('[data-share-article]');
+  if (shareArticleBtn) {
+    const shareLabel = shareArticleBtn.querySelector('span');
+    const defaultLabel = shareLabel ? shareLabel.textContent : 'Copiar link';
+    let shareTimer = null;
+
+    shareArticleBtn.addEventListener('click', () => {
+      copyToClipboard(window.location.href)
+        .then(() => {
+          shareArticleBtn.classList.add('is-copied');
+          if (shareLabel) shareLabel.textContent = 'Link copiado!';
+          window.ouiShowToast('Link do artigo copiado!');
+          if (shareTimer) clearTimeout(shareTimer);
+          shareTimer = setTimeout(() => {
+            shareArticleBtn.classList.remove('is-copied');
+            if (shareLabel) shareLabel.textContent = defaultLabel;
+          }, 1800);
+        })
+        .catch(() => window.ouiShowToast('Não foi possível copiar o link.'));
+    });
+  }
+
+  // 5d. Back to Top Button
+  const backToTopBtn = document.createElement('button');
+  backToTopBtn.type = 'button';
+  backToTopBtn.className = 'back-to-top';
+  backToTopBtn.setAttribute('aria-label', 'Voltar ao topo');
+  backToTopBtn.innerHTML =
+    '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>';
+  document.body.appendChild(backToTopBtn);
+
+  let bttRaf = null;
+  const updateBackToTop = () => {
+    bttRaf = null;
+    backToTopBtn.classList.toggle('is-visible', window.scrollY > 420);
+  };
+  const scheduleBackToTop = () => {
+    if (bttRaf) return;
+    bttRaf = requestAnimationFrame(updateBackToTop);
+  };
+  window.addEventListener('scroll', scheduleBackToTop, { passive: true });
+  updateBackToTop();
+
+  backToTopBtn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+  });
 
   // 5b. Progressive Scroll Reveal for below-the-fold cards (Ref: 1207759160)
   if (!prefersReducedMotion() && typeof IntersectionObserver === 'function') {

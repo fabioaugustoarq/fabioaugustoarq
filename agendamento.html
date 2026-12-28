@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./assets/css/style.css?v=9">
+  <link rel="stylesheet" href="./assets/css/style.css?v=10">
   <link rel="icon" href="./favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
@@ -293,11 +293,22 @@
       <h2 class="modal-title" id="modal-service-title" data-modal-title>Serviço</h2>
       <p class="modal-meta">1 h · Reunião Online</p>
 
+      <div class="booking-progress" aria-hidden="true">
+        <div class="booking-progress-meta">
+          <span>Progresso do briefing</span>
+          <span data-booking-progress-label>0 de 0 preenchidos</span>
+        </div>
+        <div class="booking-progress-track">
+          <div class="booking-progress-fill" data-booking-progress-fill></div>
+        </div>
+      </div>
+
       <form class="booking-form" data-booking-form novalidate>
         <div class="booking-fields" data-booking-fields></div>
         <p class="booking-privacy-note">Essas informações não ficam salvas no site — servem apenas para gerar sua mensagem personalizada no WhatsApp.</p>
         <div class="modal-actions">
           <button type="submit" class="btn-pill btn-accent btn-dark-outline">Enviar pelo WhatsApp</button>
+          <button type="button" class="btn-pill btn-ghost-subtle" data-booking-copy>Copiar resumo</button>
           <button type="button" class="btn-pill btn-outline-accent" data-modal-close>Cancelar</button>
         </div>
       </form>
@@ -341,6 +352,6 @@
     </div>
   </footer>
 
-  <script src="./assets/js/main.js?v=8"></script>
+  <script src="./assets/js/main.js?v=10"></script>
 </body>
 </html>

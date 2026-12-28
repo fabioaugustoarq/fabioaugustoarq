@@ -1468,10 +1468,97 @@ body.is-modal-open {
 
 .lightbox-dialog img {
   max-width: 92vw;
-  max-height: 86vh;
+  max-height: 80vh;
   width: auto;
   height: auto;
   object-fit: contain;
+  transition: opacity 180ms var(--ease-out), transform 220ms var(--ease-out);
+}
+
+.lightbox-dialog img.is-switching {
+  opacity: 0;
+  transform: scale(0.985);
+}
+
+.lightbox-nav {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 205;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(27, 27, 27, 0.88);
+  border: 1px solid var(--border);
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  transition: border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-spring);
+}
+
+.lightbox-nav[hidden] {
+  display: none;
+}
+
+.lightbox-nav.prev { left: 20px; }
+.lightbox-nav.next { right: 20px; }
+
+.lightbox-nav:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: rgba(27, 27, 27, 0.96);
+  transform: translateY(-50%) scale(1.08);
+}
+
+.lightbox-nav:active {
+  transform: translateY(-50%) scale(0.92);
+  transition-duration: var(--dur-tap);
+}
+
+.lightbox-footer {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 205;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  background: rgba(17, 17, 17, 0.86);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--border);
+  max-width: calc(100vw - 32px);
+}
+
+.lightbox-counter {
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.lightbox-caption {
+  font-size: 13.5px;
+  color: var(--ink);
+  max-width: 70vw;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 640px) {
+  .lightbox-nav {
+    width: 38px;
+    height: 38px;
+  }
+  .lightbox-nav.prev { left: 10px; }
+  .lightbox-nav.next { right: 10px; }
 }
 
 .lightbox-close {
@@ -1869,6 +1956,242 @@ body.is-modal-open {
 .oui-reveal-ready [data-oui-reveal].is-revealed {
   opacity: 1;
   transform: translateY(0);
+}
+
+/* Toast Notification */
+.oui-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(16px) scale(0.95);
+  z-index: 300;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  border: 1px solid rgba(255, 122, 26, 0.45);
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 500;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  max-width: calc(100vw - 32px);
+  text-align: center;
+  transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur-base) var(--ease-spring);
+}
+
+.oui-toast.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0) scale(1);
+}
+
+.oui-toast svg {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+/* Reading Progress Bar & Share Button (artigo.html) */
+.reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 150;
+  background: transparent;
+  pointer-events: none;
+}
+
+.reading-progress-bar {
+  height: 100%;
+  width: 100%;
+  background: var(--accent);
+  box-shadow: 0 0 10px rgba(255, 122, 26, 0.45);
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
+}
+
+.article-share-btn {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-muted);
+  font-size: 12.5px;
+  font-weight: 500;
+  transition:
+    color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-spring);
+}
+
+.article-share-btn:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+  transform: translateY(-1px);
+}
+
+.article-share-btn:active {
+  transform: scale(0.96);
+  transition-duration: var(--dur-tap);
+}
+
+.article-share-btn.is-copied {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Booking Modal Progress, Ghost Copy Button & Success State (agendamento.html) */
+.booking-progress {
+  margin-bottom: 14px;
+}
+
+.booking-progress-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--ink-muted);
+  margin-bottom: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.booking-progress-track {
+  height: 4px;
+  width: 100%;
+  background: var(--surface);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.booking-progress-fill {
+  height: 100%;
+  width: 100%;
+  background: var(--accent);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 260ms var(--ease-spring-smooth);
+}
+
+.btn-ghost-subtle {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--border);
+}
+
+.btn-ghost-subtle:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.btn-ghost-subtle:active {
+  transform: translateY(0) scale(0.97);
+}
+
+.btn-pill.is-success,
+.btn-pill.is-success:hover {
+  background-color: var(--accent);
+  color: #111111;
+  border-color: var(--accent);
+  gap: 8px;
+}
+
+/* Hero Carousel Progress Indicator & Desktop Drag (index.html) */
+.carousel-viewport.is-draggable {
+  cursor: grab;
+}
+
+.carousel-viewport.is-dragging {
+  cursor: grabbing;
+  user-select: none;
+}
+
+.carousel-progress-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.carousel-progress-track {
+  width: 140px;
+  height: 3px;
+  background: var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.carousel-progress-bar {
+  height: 100%;
+  width: 100%;
+  background: var(--accent);
+  transform-origin: left center;
+  transform: scaleX(0.15);
+  transition: transform 240ms var(--ease-out);
+}
+
+.carousel-counter {
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-muted);
+  min-width: 44px;
+}
+
+/* Back to Top Button */
+.back-to-top {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 90;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(27, 27, 27, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--border);
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(12px) scale(0.9);
+  transition:
+    opacity var(--dur-fast) var(--ease-out),
+    transform var(--dur-base) var(--ease-spring),
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    visibility var(--dur-fast) var(--ease-out);
+}
+
+.back-to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+
+.back-to-top:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-2px) scale(1.04);
+}
+
+.back-to-top:active {
+  transform: scale(0.92);
+  transition-duration: var(--dur-tap);
 }
 
 @media (prefers-reduced-motion: reduce) {
