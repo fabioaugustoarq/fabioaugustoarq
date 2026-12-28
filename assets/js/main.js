@@ -133,11 +133,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const animateScrollTo = (targetLeft, duration = 460) => {
       if (animFrame) cancelAnimationFrame(animFrame);
-      if (prefersReducedMotion()) {
-        viewport.scrollLeft = targetLeft;
-        animFrame = null;
-        return;
-      }
       const startLeft = viewport.scrollLeft;
       const distance = targetLeft - startLeft;
       if (Math.abs(distance) < 1) return;
@@ -177,7 +172,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let autoTimer = null;
 
     const startAuto = () => {
-      if (autoTimer || prefersReducedMotion()) return;
+      if (autoTimer) return;
       autoTimer = setInterval(() => scrollByCard(1), 3500);
     };
 
@@ -195,13 +190,6 @@ document.addEventListener('DOMContentLoaded', () => {
     viewport.addEventListener('mouseleave', startAuto);
     viewport.addEventListener('touchstart', stopAuto, { passive: true });
     viewport.addEventListener('touchend', startAuto, { passive: true });
-
-    if (motionQuery && typeof motionQuery.addEventListener === 'function') {
-      motionQuery.addEventListener('change', () => {
-        if (prefersReducedMotion()) stopAuto();
-        else startAuto();
-      });
-    }
 
     startAuto();
   }
