@@ -469,7 +469,7 @@ button {
 .carousel-track {
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: calc((100% - 4 * 18px) / 5);
+  grid-auto-columns: calc((100% - 2 * 18px) / 3);
   gap: 18px;
 }
 
@@ -477,7 +477,7 @@ button {
   scroll-snap-align: start;
   position: relative;
   display: block;
-  aspect-ratio: 9 / 15.5;
+  aspect-ratio: 2 / 3;
   overflow: hidden;
   background-color: var(--surface);
   transition: transform var(--dur-tap) var(--ease-out);
@@ -1965,6 +1965,9 @@ body.is-modal-open {
 @media (max-width: 1024px) {
   .carousel-track {
     grid-auto-columns: calc((100% - 2 * 16px) / 3);
+  }
+  .carousel-slide {
+    aspect-ratio: 9 / 15.5;
   }
   .grid-4 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
