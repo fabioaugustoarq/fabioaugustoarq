@@ -1206,4 +1206,150 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
   });
+
+  // 7. Curated Portuguese soft-hyphens for justified copy (fixes wide word gaps on Windows browsers)
+  const JUSTIFIED_SELECTOR =
+    '.feature-text, .about-text, .recognition-quote, .faq-panel, .page-lead, .project-card-excerpt, .project-story p, .service-card-desc, .modal-text, .blog-card-excerpt, .article-lead, .article-section p, .article-section li, .article-cta-text';
+
+  const SOFT_HYPHEN_DICT = {
+    acabamento: 'aca\u00ADba\u00ADmen\u00ADto',
+    acabamentos: 'aca\u00ADba\u00ADmen\u00ADtos',
+    acessibilidade: 'aces\u00ADsi\u00ADbi\u00ADli\u00ADda\u00ADde',
+    acompanhamento: 'acom\u00ADpa\u00ADnha\u00ADmen\u00ADto',
+    apartamento: 'apar\u00ADta\u00ADmen\u00ADto',
+    apartamentos: 'apar\u00ADta\u00ADmen\u00ADtos',
+    aproveitamento: 'apro\u00ADvei\u00ADta\u00ADmen\u00ADto',
+    arquitetônica: 'ar\u00ADqui\u00ADte\u00ADtô\u00ADni\u00ADca',
+    arquitetônico: 'ar\u00ADqui\u00ADte\u00ADtô\u00ADni\u00ADco',
+    arquitetônicos: 'ar\u00ADqui\u00ADte\u00ADtô\u00ADni\u00ADcos',
+    arquitetura: 'ar\u00ADqui\u00ADte\u00ADtu\u00ADra',
+    atendimento: 'aten\u00ADdi\u00ADmen\u00ADto',
+    compatibilização: 'com\u00ADpa\u00ADti\u00ADbi\u00ADli\u00ADza\u00ADção',
+    complementares: 'com\u00ADple\u00ADmen\u00ADta\u00ADres',
+    complexidade: 'com\u00ADple\u00ADxi\u00ADda\u00ADde',
+    confortável: 'con\u00ADfor\u00ADtá\u00ADvel',
+    construção: 'cons\u00ADtru\u00ADção',
+    construtivas: 'cons\u00ADtru\u00ADti\u00ADvas',
+    consultoria: 'con\u00ADsul\u00ADto\u00ADria',
+    consultorias: 'con\u00ADsul\u00ADto\u00ADrias',
+    consultório: 'con\u00ADsul\u00ADtó\u00ADrio',
+    consultórios: 'con\u00ADsul\u00ADtó\u00ADrios',
+    desenvolvimento: 'de\u00ADsen\u00ADvol\u00ADvi\u00ADmen\u00ADto',
+    desperdício: 'des\u00ADper\u00ADdí\u00ADcio',
+    detalhado: 'de\u00ADta\u00ADlha\u00ADdo',
+    detalhados: 'de\u00ADta\u00ADlha\u00ADdos',
+    detalhamento: 'de\u00ADta\u00ADlha\u00ADmen\u00ADto',
+    escritório: 'es\u00ADcri\u00ADtó\u00ADrio',
+    escritórios: 'es\u00ADcri\u00ADtó\u00ADrios',
+    esquadrias: 'es\u00ADqua\u00ADdrias',
+    execução: 'exe\u00ADcu\u00ADção',
+    executivo: 'exe\u00ADcu\u00ADti\u00ADvo',
+    executivos: 'exe\u00ADcu\u00ADti\u00ADvos',
+    expectativa: 'ex\u00ADpec\u00ADta\u00ADti\u00ADva',
+    expectativas: 'ex\u00ADpec\u00ADta\u00ADti\u00ADvas',
+    fornecedores: 'for\u00ADne\u00ADce\u00ADdo\u00ADres',
+    funcionalidade: 'fun\u00ADcio\u00ADna\u00ADli\u00ADda\u00ADde',
+    funcionamento: 'fun\u00ADcio\u00ADna\u00ADmen\u00ADto',
+    gastronomia: 'gas\u00ADtro\u00ADno\u00ADmia',
+    hidráulica: 'hi\u00ADdráu\u00ADli\u00ADca',
+    hidráulico: 'hi\u00ADdráu\u00ADli\u00ADco',
+    hidráulicos: 'hi\u00ADdráu\u00ADli\u00ADcos',
+    iluminação: 'ilu\u00ADmi\u00ADna\u00ADção',
+    imprevisto: 'im\u00ADpre\u00ADvis\u00ADto',
+    imprevistos: 'im\u00ADpre\u00ADvis\u00ADtos',
+    informações: 'in\u00ADfor\u00ADma\u00ADções',
+    instalações: 'ins\u00ADta\u00ADla\u00ADções',
+    inteligência: 'in\u00ADte\u00ADli\u00ADgên\u00ADcia',
+    interiores: 'in\u00ADte\u00ADri\u00ADo\u00ADres',
+    investimento: 'in\u00ADves\u00ADti\u00ADmen\u00ADto',
+    legalização: 'le\u00ADga\u00ADli\u00ADza\u00ADção',
+    legislação: 'le\u00ADgis\u00ADla\u00ADção',
+    localidades: 'lo\u00ADca\u00ADli\u00ADda\u00ADdes',
+    luminotécnico: 'lu\u00ADmi\u00ADno\u00ADtéc\u00ADni\u00ADco',
+    marcenaria: 'mar\u00ADce\u00ADna\u00ADria',
+    marcenarias: 'mar\u00ADce\u00ADna\u00ADrias',
+    movimentação: 'mo\u00ADvi\u00ADmen\u00ADta\u00ADção',
+    necessidade: 'ne\u00ADces\u00ADsi\u00ADda\u00ADde',
+    necessidades: 'ne\u00ADces\u00ADsi\u00ADda\u00ADdes',
+    orçamento: 'or\u00ADça\u00ADmen\u00ADto',
+    orçamentos: 'or\u00ADça\u00ADmen\u00ADtos',
+    orientação: 'ori\u00ADen\u00ADta\u00ADção',
+    paginação: 'pa\u00ADgi\u00ADna\u00ADção',
+    paisagismo: 'pai\u00ADsa\u00ADgis\u00ADmo',
+    planejamento: 'pla\u00ADne\u00ADja\u00ADmen\u00ADto',
+    porcelanato: 'por\u00ADce\u00ADla\u00ADna\u00ADto',
+    possibilidade: 'pos\u00ADsi\u00ADbi\u00ADli\u00ADda\u00ADde',
+    presencial: 'pre\u00ADsen\u00ADcial',
+    presencialmente: 'pre\u00ADsen\u00ADcial\u00ADmen\u00ADte',
+    programadas: 'pro\u00ADgra\u00ADma\u00ADdas',
+    proporções: 'pro\u00ADpor\u00ADções',
+    regularizar: 're\u00ADgu\u00ADla\u00ADri\u00ADzar',
+    residenciais: 're\u00ADsi\u00ADden\u00ADci\u00ADais',
+    residencial: 're\u00ADsi\u00ADden\u00ADci\u00ADal',
+    responsabilidade: 'res\u00ADpon\u00ADsa\u00ADbi\u00ADli\u00ADda\u00ADde',
+    retrabalho: 're\u00ADtra\u00ADba\u00ADlho',
+    retrabalhos: 're\u00ADtra\u00ADba\u00ADlhos',
+    revestimento: 're\u00ADves\u00ADti\u00ADmen\u00ADto',
+    revestimentos: 're\u00ADves\u00ADti\u00ADmen\u00ADtos',
+    temperatura: 'tem\u00ADpe\u00ADra\u00ADtu\u00ADra',
+    terraplanagem: 'ter\u00ADra\u00ADpla\u00ADna\u00ADgem',
+    transformou: 'trans\u00ADfor\u00ADmou',
+    ventilação: 'ven\u00ADti\u00ADla\u00ADção',
+    visualização: 'vi\u00ADsu\u00ADa\u00ADli\u00ADza\u00ADção'
+  };
+
+  const softHyphenRegex = new RegExp(
+    `(^|[^A-Za-zÀ-ÿ])(${Object.keys(SOFT_HYPHEN_DICT).sort((a, b) => b.length - a.length).join('|')})(?=$|[^A-Za-zÀ-ÿ])`,
+    'gi'
+  );
+
+  const matchCase = (original, replacement) => {
+    if (original === original.toUpperCase()) return replacement.toUpperCase();
+    if (original[0] === original[0].toUpperCase()) {
+      return replacement[0].toUpperCase() + replacement.slice(1);
+    }
+    return replacement;
+  };
+
+  const applySoftHyphens = (root = document) => {
+    const containers = [];
+    if (root instanceof Element && root.matches(JUSTIFIED_SELECTOR)) {
+      containers.push(root);
+    }
+    if (typeof root.querySelectorAll === 'function') {
+      root.querySelectorAll(JUSTIFIED_SELECTOR).forEach((el) => containers.push(el));
+    }
+
+    containers.forEach((el) => {
+      if (el.dataset.ouiHyphenated === '1') return;
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      const nodes = [];
+      let node;
+      while ((node = walker.nextNode())) {
+        if (node.nodeValue && node.nodeValue.length >= 10 && !node.nodeValue.includes('\u00AD')) {
+          nodes.push(node);
+        }
+      }
+      nodes.forEach((textNode) => {
+        const val = textNode.nodeValue;
+        if (val.includes('@') || val.includes('http')) return;
+        const nextVal = val.replace(softHyphenRegex, (full, prefix, word) => {
+          const entry = SOFT_HYPHEN_DICT[word.toLowerCase()];
+          if (!entry) return full;
+          return prefix + matchCase(word, entry);
+        });
+        if (nextVal !== val) textNode.nodeValue = nextVal;
+      });
+      el.dataset.ouiHyphenated = '1';
+    });
+  };
+
+  window.ouiApplySoftHyphens = applySoftHyphens;
+  applySoftHyphens(document);
+
+  const baseStaggerItems = window.ouiStaggerItems;
+  window.ouiStaggerItems = (elements, stepMs, maxDelayMs) => {
+    Array.from(elements || []).forEach((el) => applySoftHyphens(el));
+    baseStaggerItems(elements, stepMs, maxDelayMs);
+  };
 });

@@ -418,14 +418,14 @@ button {
 
 .hero-split {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: clamp(28px, 5vw, 72px);
-  align-items: start;
+  grid-template-columns: 1fr auto;
+  gap: clamp(24px, 4vw, 56px);
+  align-items: center;
   margin-bottom: clamp(40px, 5vw, 64px);
 }
 
 .hero-title {
-  font-size: clamp(34px, 4.4vw, 62px);
+  font-size: clamp(32px, 4vw, 56px);
   font-weight: 500;
   line-height: 1.12;
   letter-spacing: -0.025em;
@@ -433,11 +433,16 @@ button {
 }
 
 .hero-intro {
-  padding-top: 8px;
+  padding-top: 0;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: flex-end;
+  justify-self: end;
   gap: 28px;
+}
+
+.hero-intro .btn-pill {
+  white-space: nowrap;
 }
 
 .hero-subtitle {
@@ -551,6 +556,10 @@ button {
   padding-block: clamp(48px, 6vw, 84px);
 }
 
+.section-block--compact {
+  padding-block: clamp(24px, 3.5vw, 52px);
+}
+
 .section-heading {
   font-size: clamp(26px, 2.8vw, 38px);
   font-weight: 500;
@@ -570,7 +579,7 @@ button {
 .grid-4 {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(22px, 2.5vw, 32px);
+  gap: clamp(20px, 2.2vw, 28px);
 }
 
 .feature-item {
@@ -587,10 +596,20 @@ button {
 
 .starburst-icon {
   width: 22px;
-  height: 22px;
+  height: 20px;
   flex-shrink: 0;
-  margin-top: 2px;
-  color: var(--ink);
+  margin-top: 3px;
+  color: var(--accent);
+}
+
+.topic-dash {
+  display: inline-block;
+  width: 16px;
+  height: 2px;
+  border-radius: 2px;
+  background-color: var(--accent);
+  flex-shrink: 0;
+  margin-top: 10px;
 }
 
 .feature-title {
@@ -1976,6 +1995,10 @@ body.is-modal-open {
   .about-text {
     margin-left: 0;
   }
+  .hero-intro {
+    align-items: flex-start;
+    justify-self: start;
+  }
   .carousel-track {
     grid-auto-columns: calc((100% - 14px) / 1.45);
     gap: 14px;
@@ -1983,6 +2006,9 @@ body.is-modal-open {
 }
 
 @media (max-width: 560px) {
+  .hero-br {
+    display: none;
+  }
   .grid-4,
   .portfolio-grid,
   .services-cards-grid {
@@ -2238,6 +2264,42 @@ body.is-modal-open {
 .back-to-top:active {
   transform: scale(0.92);
   transition-duration: var(--dur-tap);
+}
+
+/* Justified body copy across site and blog */
+.feature-text,
+.about-text,
+.recognition-quote,
+.faq-panel,
+.faq-panel-inner,
+.page-lead,
+.project-card-excerpt,
+.project-story p,
+.service-card-desc,
+.modal-text,
+.blog-card-excerpt,
+.article-lead,
+.article-section p,
+.article-section li,
+.article-cta-text {
+  text-align: justify;
+  text-justify: inter-word;
+  overflow-wrap: break-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  hyphenate-limit-chars: 6 3 3;
+  -webkit-hyphenate-limit-before: 3;
+  -webkit-hyphenate-limit-after: 3;
+}
+
+.grid-4 .feature-text {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.recognition-card .feature-text {
+  font-size: 14.5px;
+  line-height: 1.6;
 }
 
 @media (prefers-reduced-motion: reduce) {

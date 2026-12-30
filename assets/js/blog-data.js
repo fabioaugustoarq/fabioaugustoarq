@@ -287,7 +287,7 @@ window.BLOG_POSTS = [
         ],
         "list": [
           "Consultoria Express (presencial ou online): entre R$ 300 e R$ 450. Pra quem precisa de orientação rápida antes de alugar um ponto, comprar um imóvel ou reformar um cômodo. Inclui visita técnica ou reunião de até 1h30, com relatório em PDF de layout, iluminação e acabamentos. Muitos escritórios abatem 100% desse valor se você fechar o projeto completo em até 15 dias.",
-          "Reforma residencial (interiores + executivo): de R$ 65 a R$ 110/m² (com valor mínimo fechado em torno de R$ 2.200 pra ambiente único). Inclui medição, layout, imagens 3D e projeto executivo completo (demolição/construção, elétrica, hidráulica, iluminação, gesso, paginação e marcenaria).",
+          "Reforma residencial (interiores + executivo): de R$ 65 a R$ 110/m² (com valor mínimo fechado em torno de R$ 2.200 pra ambiente único). Inclui medição, layout, imagens 3D e projeto executivo completo (demolição e construção, elétrica, hidráulica, iluminação, gesso, paginação e marcenaria).",
           "Pequeno comércio (loja, clínica, café, salão): de R$ 70 a R$ 130/m² (mínimo fechado em torno de R$ 2.200), chegando à faixa de cima em clínica e área de saúde, por causa das exigências da Vigilância Sanitária e da acessibilidade (NBR 9050).",
           "Acompanhamento técnico de obra: de R$ 220 a R$ 350 por visita avulsa, ou pacotes mensais entre R$ 800 e R$ 1.200 (4 visitas programadas), conferindo a execução contra o projeto e com relatório rápido de obra."
         ]
